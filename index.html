@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIP Direito — Simulado Prof. Afonso</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel (Clássica Jurídica), Playfair Display e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            law: ['Cinzel', 'serif'],
+          },
+          colors: {
+            obsidian: '#08090B',
+            graphite: '#111318',
+            card: '#161920',
+            cardHover: '#1D212B',
+            gold: {
+              300: '#F3D98B',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#B08D26',
+              700: '#8A6D1B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #08090B;
+      color: #F3F4F6;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(212, 175, 55, 0.06) 0%, transparent 45%);
+      min-height: 100vh;
+    }
+
+    /* Barra de rolagem elegante */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0F13;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2F3D;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F8E59E 0%, #D4AF37 50%, #A9831E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border-glow {
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-question {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    /* Ilustração de fundo da Deusa da Justiça */
+    .themis-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-300 flex flex-col relative">
+
+  <!-- =========================================================
+       MARCA D'ÁGUA FIXA AO FUNDO: DEUSA DA JUSTIÇA (TÊMIS)
+  ========================================================== -->
+  <div class="themis-backdrop" aria-hidden="true">
+    <!-- Halo dourado suave atrás da estátua -->
+    <div class="absolute w-[540px] h-[540px] sm:w-[720px] sm:h-[720px] rounded-full bg-gold-500/[0.055] blur-3xl"></div>
+
+    <!-- Ilustração Vetorial Detalhada da Deusa Têmis Vendada com Balança e Espada -->
+    <svg
+      class="w-[92vw] max-w-[660px] h-auto opacity-[0.11] sm:opacity-[0.13] select-none transform translate-y-4 sm:translate-y-2"
+      viewBox="0 0 600 760"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="themisGold" x1="120" y1="40" x2="480" y2="720" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFF2B8" />
+          <stop offset="45%" stop-color="#D4AF37" />
+          <stop offset="100%" stop-color="#7A5B12" />
+        </linearGradient>
+        <linearGradient id="themisRobe" x1="200" y1="210" x2="400" y2="700" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.35" />
+          <stop offset="60%" stop-color="#D4AF37" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#08090B" stop-opacity="0.02" />
+        </linearGradient>
+        <radialGradient id="auraCircle" cx="50%" cy="35%" r="50%">
+          <stop offset="0%" stop-color="#F7E39C" stop-opacity="0.4" />
+          <stop offset="70%" stop-color="#D4AF37" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Círculo solar/astrológico clássico atrás da cabeça e tronco -->
+      <circle cx="300" cy="240" r="195" fill="url(#auraCircle)" />
+      <circle cx="300" cy="240" r="185" stroke="url(#themisGold)" stroke-width="1.2" stroke-dasharray="4 6" />
+      <circle cx="300" cy="240" r="168" stroke="url(#themisGold)" stroke-width="0.8" />
+
+      <!-- Coroa de Louros / Diadema -->
+      <path d="M266 112C262 96 272 82 286 78" stroke="url(#themisGold)" stroke-width="2" stroke-linecap="round" />
+      <path d="M334 112C338 96 328 82 314 78" stroke="url(#themisGold)" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Cabelos Clássicos Gregos (Coque e Mechas) -->
+      <path d="M275 94C275 76 325 76 325 94" stroke="url(#themisGold)" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="300" cy="76" r="14" stroke="url(#themisGold)" stroke-width="2" fill="#08090B" />
+      <path d="M268 110C258 128 258 152 268 172" stroke="url(#themisGold)" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M332 110C342 128 342 152 332 172" stroke="url(#themisGold)" stroke-width="2.2" stroke-linecap="round" />
+
+      <!-- Rosto Esculpido -->
+      <path d="M273 114C273 148 285 168 300 171C315 168 327 148 327 114" stroke="url(#themisGold)" stroke-width="2.4" stroke-linecap="round" />
+      <!-- Nariz e Lábios Serenos -->
+      <path d="M300 128V145L296 148" stroke="url(#themisGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M292 156C296 158 304 158 308 156" stroke="url(#themisGold)" stroke-width="1.8" stroke-linecap="round" />
+
+      <!-- Venda nos Olhos (Imparcialidade) + Laço esvoaçante -->
+      <path d="M269 122C282 126 318 126 331 122L330 133C316 137 284 137 270 133L269 122Z" fill="url(#themisGold)" fill-opacity="0.35" stroke="url(#themisGold)" stroke-width="2" />
+      <path d="M331 126C352 122 368 134 382 146" stroke="url(#themisGold)" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M331 131C349 134 362 148 372 162" stroke="url(#themisGold)" stroke-width="1.5" stroke-linecap="round" />
+
+      <!-- Pescoço e Ombros -->
+      <path d="M287 169V194L244 214" stroke="url(#themisGold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M313 169V194L358 214" stroke="url(#themisGold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Túnica / Manto Greco-Romano Drapeado -->
+      <path d="M244 214L218 690H382L358 214" fill="url(#themisRobe)" stroke="url(#themisGold)" stroke-width="2.2" stroke-linejoin="round" />
+      <!-- Faixa Diagonal do Peito e Cintura -->
+      <path d="M248 216C276 248 318 268 356 276" stroke="url(#themisGold)" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M245 232C274 264 316 284 356 292" stroke="url(#themisGold)" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M246 334C282 344 318 344 354 334" stroke="url(#themisGold)" stroke-width="2.4" stroke-linecap="round" />
+      <!-- Pregas Verticais da Toga -->
+      <path d="M266 342L246 688" stroke="url(#themisGold)" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M288 345L278 688" stroke="url(#themisGold)" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M312 345L322 688" stroke="url(#themisGold)" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M334 342L354 688" stroke="url(#themisGold)" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M255 238C242 295 238 365 244 440" stroke="url(#themisGold)" stroke-width="1.6" stroke-linecap="round" />
+
+      <!-- =====================================================
+           BRAÇO DIREITO (À ESQUERDA DA IMAGEM): ESPADA DA JUSTIÇA
+      ====================================================== -->
+      <path d="M244 214L194 312L178 408" stroke="url(#themisGold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M234 240L206 315L192 406" stroke="url(#themisGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Mão segurando o punho da espada -->
+      <circle cx="183" cy="414" r="10" fill="#08090B" stroke="url(#themisGold)" stroke-width="2.2" />
+      <!-- Pomo e Empunhadura da Espada -->
+      <circle cx="183" cy="382" r="5" fill="url(#themisGold)" />
+      <path d="M183 387V428" stroke="url(#themisGold)" stroke-width="3.2" stroke-linecap="round" />
+      <!-- Guarda Cruzada da Espada -->
+      <path d="M155 428H211" stroke="url(#themisGold)" stroke-width="3.2" stroke-linecap="round" />
+      <!-- Lâmina Longa da Espada voltada para baixo -->
+      <path d="M177 428L183 686L189 428H177Z" fill="url(#themisGold)" fill-opacity="0.22" stroke="url(#themisGold)" stroke-width="2" stroke-linejoin="round" />
+      <path d="M183 428V680" stroke="url(#themisGold)" stroke-width="1.2" />
+
+      <!-- =====================================================
+           BRAÇO ESQUERDO (À DIREITA DA IMAGEM): BALANÇA DA JUSTIÇA
+      ====================================================== -->
+      <path d="M358 214L418 242L468 206" stroke="url(#themisGold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M356 244L418 264L474 216" stroke="url(#themisGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Mão erguida sustentando a Balança -->
+      <circle cx="473" cy="204" r="9.5" fill="#08090B" stroke="url(#themisGold)" stroke-width="2.2" />
+
+      <!-- Haste Vertical da Balança -->
+      <path d="M473 146V232" stroke="url(#themisGold)" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="473" cy="143" r="4" fill="url(#themisGold)" />
+
+      <!-- Travessão Equilibrado da Balança -->
+      <path d="M396 154C424 146 450 154 473 154C496 154 522 146 550 154" stroke="url(#themisGold)" stroke-width="2.6" stroke-linecap="round" />
+
+      <!-- Prato Esquerdo da Balança -->
+      <path d="M398 154L374 236" stroke="url(#themisGold)" stroke-width="1.4" />
+      <path d="M398 154L422 236" stroke="url(#themisGold)" stroke-width="1.4" />
+      <path d="M398 154V236" stroke="url(#themisGold)" stroke-width="1.1" stroke-dasharray="3 3" />
+      <path d="M368 236C368 252 428 252 428 236H368Z" fill="url(#themisGold)" fill-opacity="0.28" stroke="url(#themisGold)" stroke-width="2" stroke-linejoin="round" />
+
+      <!-- Prato Direito da Balança -->
+      <path d="M548 154L524 236" stroke="url(#themisGold)" stroke-width="1.4" />
+      <path d="M548 154L572 236" stroke="url(#themisGold)" stroke-width="1.4" />
+      <path d="M548 154V236" stroke="url(#themisGold)" stroke-width="1.1" stroke-dasharray="3 3" />
+      <path d="M518 236C518 252 578 252 578 236H518Z" fill="url(#themisGold)" fill-opacity="0.28" stroke="url(#themisGold)" stroke-width="2" stroke-linejoin="round" />
+
+      <!-- Pedestal / Base Clássica da Estátua -->
+      <path d="M196 690H404" stroke="url(#themisGold)" stroke-width="3" stroke-linecap="round" />
+      <path d="M178 704H422" stroke="url(#themisGold)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M162 720H438" stroke="url(#themisGold)" stroke-width="4" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- CABEÇALHO PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold-500/20">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Identidade Visual + Brasão / Balança da Justiça -->
+      <div class="flex items-center gap-3.5 cursor-pointer group" onclick="goHome()">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-graphite to-obsidian border border-gold-500/40 flex items-center justify-center shadow-lg group-hover:border-gold-400 transition">
+          <!-- Ilustração SVG Exclusiva: Balança da Justiça com Espada de Têmis -->
+          <svg class="w-8 h-8 text-gold-400" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Balança da Justiça">
+            <defs>
+              <linearGradient id="goldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F7E39C"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#9A7618"/>
+              </linearGradient>
+            </defs>
+            <!-- Pilar central / Espada -->
+            <path d="M32 7V51" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M29 11L32 6L35 11" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Base pedestal -->
+            <path d="M21 55H43" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M25 51H39" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Travessão da Balança -->
+            <path d="M13 18C20 15 26 18 32 18C38 18 44 15 51 18" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="32" cy="18" r="2.5" fill="#08090B" stroke="url(#goldGrad)" stroke-width="2"/>
+            <!-- Correntes Esquerda -->
+            <path d="M14 18L8 34M14 18L20 34" stroke="url(#goldGrad)" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Prato Esquerdo -->
+            <path d="M6.5 34C6.5 38.5 21.5 38.5 21.5 34H6.5Z" fill="url(#goldGrad)" fill-opacity="0.25" stroke="url(#goldGrad)" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Correntes Direita -->
+            <path d="M50 18L44 34M50 18L56 34" stroke="url(#goldGrad)" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Prato Direito -->
+            <path d="M42.5 34C42.5 38.5 57.5 38.5 57.5 34H42.5Z" fill="url(#goldGrad)" fill-opacity="0.25" stroke="url(#goldGrad)" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-law text-xl sm:text-2xl font-extrabold tracking-wider gold-gradient-text leading-none">
+              UNIP DIREITO
+            </h1>
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30 font-semibold">
+              Banco Oficial
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 font-medium mt-0.5">
+            Teoria Geral do Direito Civil — <span class="text-gold-400 font-semibold">Prof. Afonso</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Ações Rápidas da Barra Superior -->
+      <div class="flex items-center gap-2">
+        <button
+          id="btnTopRestart"
+          onclick="confirmRestartModal()"
+          class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-card hover:bg-cardHover text-gold-400 border border-gold-500/30 transition cursor-pointer"
+          title="Embaralhar novamente questões e alternativas"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Embaralhar / Reiniciar</span>
+        </button>
+
+        <button
+          id="btnTopFinish"
+          onclick="finishQuiz()"
+          class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-obsidian transition cursor-pointer shadow-md"
+        >
+          <span>Finalizar Prova</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-10">
+
+    <!-- =========================================================
+         TELA 1: INÍCIO / ESCOLHA DO MODO DE SIMULADO
+    ========================================================== -->
+    <section id="homeScreen" class="max-w-4xl mx-auto animate-question">
+      <div class="bg-graphite/85 backdrop-blur-md border border-gold-500/25 rounded-3xl p-6 sm:p-10 gold-border-glow relative overflow-hidden">
+        <!-- Marca d'água decorativa -->
+        <div class="pointer-events-none absolute -right-12 -top-12 opacity-[0.04]">
+          <svg class="w-80 h-80 text-gold-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M32 7V51M21 55H43M13 18C20 15 26 18 32 18C38 18 44 15 51 18M14 18L8 34M14 18L20 34M6.5 34C6.5 38.5 21.5 38.5 21.5 34H6.5ZM50 18L44 34M50 18L56 34M42.5 34C42.5 38.5 57.5 38.5 57.5 34H42.5Z"/>
+          </svg>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8 relative z-10">
+          <!-- Ilustração Grande do Direito -->
+          <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-2xl bg-gradient-to-b from-card to-obsidian border border-gold-500/40 flex items-center justify-center shadow-2xl">
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="heroGold" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFF0B3"/>
+                  <stop offset="45%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#8A6614"/>
+                </linearGradient>
+              </defs>
+              <!-- Louros jurídicos sutis -->
+              <path d="M16 49C11 43 10 35 12 28" stroke="url(#heroGold)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 3"/>
+              <path d="M48 49C53 43 54 35 52 28" stroke="url(#heroGold)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 3"/>
+              <!-- Espada central -->
+              <path d="M32 6V51" stroke="url(#heroGold)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M28.5 11L32 5.5L35.5 11" stroke="url(#heroGold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M27 14H37" stroke="url(#heroGold)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Pedestal -->
+              <path d="M20 56H44" stroke="url(#heroGold)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 52H40" stroke="url(#heroGold)" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Braço da balança -->
+              <path d="M12 19C19 15.5 26 19 32 19C38 19 45 15.5 52 19" stroke="url(#heroGold)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="19" r="2.6" fill="#08090B" stroke="url(#heroGold)" stroke-width="2"/>
+              <!-- Prato esquerdo -->
+              <path d="M14 19L8 35M14 19L20 35" stroke="url(#heroGold)" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M6 35C6 40 22 40 22 35H6Z" fill="url(#heroGold)" fill-opacity="0.28" stroke="url(#heroGold)" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Prato direito -->
+              <path d="M50 19L44 35M50 19L56 35" stroke="url(#heroGold)" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M42 35C42 40 58 40 58 35H42Z" fill="url(#heroGold)" fill-opacity="0.28" stroke="url(#heroGold)" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="text-center md:text-left">
+            <span class="inline-block text-xs font-semibold uppercase tracking-widest text-gold-400 bg-gold-500/10 border border-gold-500/30 px-3 py-1 rounded-full mb-2">
+              Simulado Interativo de Revisão Semestral
+            </span>
+            <h2 class="font-law text-2xl sm:text-4xl font-bold text-white tracking-wide">
+              UNIP DIREITO
+            </h2>
+            <p class="font-serif italic text-lg sm:text-xl text-gold-400 mt-1">
+        <!-- Ementário / Tópicos Cobertos (Clicáveis para filtrar por tema) -->
+        <div class="mt-8 pt-6 border-t border-white/10">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gold-400">
+              Ou treine por Eixo Temático (clique no tema):
+            </span>
+            <span class="text-[11px] text-gray-400">150 questões totais</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+            <button onclick="startTopicQuiz('LINDB e Princípios do CC/2002')" class="bg-card/80 hover:bg-cardHover border border-white/10 hover:border-gold-500/50 rounded-xl p-2.5 transition cursor-pointer">
+              <div class="text-gold-400 font-bold text-sm">Q001–Q025</div>
+              <div class="text-[11px] text-gray-300 mt-0.5">LINDB e Princípios</div>
+            </button>
+            <button onclick="startTopicQuiz('Pessoa Natural, Capacidade e Ausência')" class="bg-card/80 hover:bg-cardHover border border-white/10 hover:border-gold-500/50 rounded-xl p-2.5 transition cursor-pointer">
+              <div class="text-gold-400 font-bold text-sm">Q026–Q055</div>
+              <div class="text-[11px] text-gray-300 mt-0.5">Pessoa Natural e Ausência</div>
+            </button>
+            <button onclick="startTopicQuiz('Direitos da Personalidade')" class="bg-card/80 hover:bg-cardHover border border-white/10 hover:border-gold-500/50 rounded-xl p-2.5 transition cursor-pointer">
+              <div class="text-gold-400 font-bold text-sm">Q056–Q090</div>
+              <div class="text-[11px] text-gray-300 mt-0.5">Direitos da Personalidade</div>
+            </button>
+            <button onclick="startTopicQuiz('Pessoa Jurídica e Domicílio')" class="bg-card/80 hover:bg-cardHover border border-white/10 hover:border-gold-500/50 rounded-xl p-2.5 transition cursor-pointer">
+              <div class="text-gold-400 font-bold text-sm">Q091–Q120</div>
+              <div class="text-[11px] text-gray-300 mt-0.5">Pessoa Jurídica e Domicílio</div>
+            </button>
+            <button onclick="startTopicQuiz('Classificação dos Bens')" class="bg-card/80 hover:bg-cardHover border border-white/10 hover:border-gold-500/50 rounded-xl p-2.5 col-span-2 sm:col-span-1 transition cursor-pointer">
+              <div class="text-gold-400 font-bold text-sm">Q121–Q150</div>
+              <div class="text-[11px] text-gray-300 mt-0.5">Classificação dos Bens</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards de Seleção de Modo -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+          <!-- Modo 1: Simulado 100 Questões Aleatórias -->
+          <button
+            onclick="startQuiz('100')"
+            class="group text-left bg-gradient-to-br from-gold-500/20 via-card to-card hover:from-gold-500/30 border-2 border-gold-500/60 hover:border-gold-400 rounded-2xl p-6 transition-all duration-200 shadow-xl cursor-pointer relative overflow-hidden"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-500 text-obsidian">
+                Recomendado para Prova
+              </span>
+              <span class="text-gold-400 font-law font-bold text-lg">100 Q</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-gold-300 transition">
+              Simulado Oficial (100 Questões)
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
+              Sorteia <strong>100 questões diferentes</strong> dentre as 150 do banco, embaralhando a ordem das perguntas e das alternativas A, B, C e D a cada tentativa.
+            </p>
+            <div class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold-400">
+              <span>Iniciar Simulado de 100 Questões</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </div>
+          </button>
+
+          <!-- Modo 2: Banco Completo 150 Questões -->
+          <button
+            onclick="startQuiz('150')"
+            class="group text-left bg-card hover:bg-cardHover border border-white/15 hover:border-gold-500/50 rounded-2xl p-6 transition-all duration-200 cursor-pointer"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-gray-300">
+                Revisão Integral
+              </span>
+              <span class="text-gray-300 font-law font-bold text-lg">150 Q</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-gold-300 transition">
+              Banco Completo (Todas as 150)
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-400 mt-2 leading-relaxed">
+              Treine <strong>100% do questionário</strong> do Prof. Afonso sem deixar nenhuma questão de fora, também com embaralhamento aleatório de perguntas e opções.
+            </p>
+            <div class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gray-200 group-hover:text-gold-400">
+              <span>Treinar Todas as 150 Questões</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </div>
+          </button>
+        </div>
+
+        <!-- Botão condicional de Refazer Erros na Home (caso já tenha feito algum simulado na sessão) -->
+        <div id="homeWrongWrapper" class="hidden mt-4">
+          <button
+            onclick="startWrongQuiz()"
+            class="w-full flex items-center justify-between bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/40 rounded-2xl p-4 sm:px-6 transition cursor-pointer"
+          >
+            <div class="flex items-center gap-3 text-left">
+              <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 font-bold">
+                !
+              </div>
+              <div>
+                <div class="font-bold text-rose-200 text-sm sm:text-base">
+                  Refazer Questões Erradas (<span id="homeWrongCount">0</span> questões)
+                </div>
+                <div class="text-xs text-rose-300/80">
+                  Treine exclusivamente as questões que você errou anteriormente, com alternativas embaralhadas.
+                </div>
+              </div>
+            </div>
+            <span class="text-rose-300 font-semibold text-sm shrink-0 ml-2">Treinar Erros →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TELA 2: AMBIENTE DE RESOLUÇÃO DO SIMULADO
+    ========================================================== -->
+    <section id="quizScreen" class="hidden">
+      <!-- Painel Superior de Status e Placar -->
+      <div class="bg-graphite/90 backdrop-blur-md border border-gold-500/20 rounded-2xl p-4 sm:p-5 mb-6 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+          <div>
+            <span id="quizModeBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-gold-500/15 text-gold-400 border border-gold-500/30">
+              Simulado 100 Questões
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-white mt-1.5">
+              Questão <span id="currentIndexLabel" class="text-gold-400">1</span> de <span id="totalCountLabel">100</span>
+              <span id="originalCodeLabel" class="ml-2 text-xs font-normal text-gray-500">(Ref. Q001)</span>
+            </h2>
+          </div>
+
+          <!-- Placar em Tempo Real -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-xl px-3 py-1.5 text-center min-w-[72px]">
+              <div class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">Acertos</div>
+              <div id="scoreCorrect" class="text-base sm:text-lg font-bold text-emerald-300">0</div>
+            </div>
+            <div class="bg-rose-950/50 border border-rose-500/30 rounded-xl px-3 py-1.5 text-center min-w-[72px]">
+              <div class="text-[10px] uppercase tracking-wider text-rose-400 font-semibold">Erros</div>
+              <div id="scoreWrong" class="text-base sm:text-lg font-bold text-rose-300">0</div>
+            </div>
+            <div class="bg-card border border-gold-500/30 rounded-xl px-3 py-1.5 text-center min-w-[82px]">
+              <div class="text-[10px] uppercase tracking-wider text-gold-400 font-semibold">Aproveit.</div>
+              <div id="scoreAccuracy" class="text-base sm:text-lg font-bold text-white">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Progresso -->
+        <div class="w-full bg-obsidian rounded-full h-2.5 overflow-hidden border border-white/5">
+          <div id="progressBar" class="bg-gradient-to-r from-gold-600 via-gold-400 to-gold-300 h-full rounded-full transition-all duration-300" style="width: 1%"></div>
+        </div>
+      </div>
+
+      <!-- Grade Principal: Questão à Esquerda + Mapa Rápido à Direita -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Cartão da Questão -->
+        <div class="lg:col-span-8">
+          <div id="questionCard" class="bg-graphite/90 backdrop-blur-md border border-white/10 rounded-3xl p-5 sm:p-8 shadow-2xl animate-question">
+            <!-- Tag do Tema -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span id="questionTopicTag" class="text-xs font-medium text-gold-400/90 bg-gold-500/10 border border-gold-500/20 px-3 py-1 rounded-full">
+                Tema Jurídico
+              </span>
+              <span class="text-xs text-gray-500 hidden sm:inline">
+                Atalhos: teclas <kbd class="px-1.5 py-0.5 bg-card rounded border border-white/10 text-gray-300">A-D</kbd> ou <kbd class="px-1.5 py-0.5 bg-card rounded border border-white/10 text-gray-300">← →</kbd>
+              </span>
+            </div>
+
+            <!-- Enunciado -->
+            <p id="questionText" class="text-base sm:text-lg text-gray-100 font-medium leading-relaxed mb-6">
+              Carregando enunciado...
+            </p>
+
+            <!-- Lista de Alternativas -->
+            <div id="optionsContainer" class="space-y-3">
+              <!-- Alternativas inseridas via JS -->
+            </div>
+
+            <!-- Caixa de Fundamentação Jurídica / Comentário do Gabarito -->
+            <div id="explanationBox" class="hidden mt-6 rounded-2xl p-5 border transition-all">
+              <div class="flex items-start gap-3">
+                <div id="explanationIcon" class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                  ⚖️
+                </div>
+                <div>
+                  <h4 id="explanationTitle" class="font-bold text-sm sm:text-base uppercase tracking-wide">
+                    Fundamentação Jurídica
+                  </h4>
+                  <p id="explanationText" class="text-sm text-gray-200 mt-1.5 leading-relaxed">
+                    Comentário...
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botões de Navegação -->
+            <div class="flex items-center justify-between gap-3 mt-8 pt-5 border-t border-white/10">
+              <button
+                id="btnPrev"
+                onclick="prevQuestion()"
+                class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-card hover:bg-cardHover text-gray-200 border border-white/10 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>Anterior</span>
+              </button>
+
+              <button
+                id="btnNext"
+                onclick="nextQuestion()"
+                class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-gold-500 hover:bg-gold-400 text-obsidian transition shadow-lg cursor-pointer"
+              >
+                <span id="btnNextLabel">Próxima Questão</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel Lateral: Mapa de Navegação Rápida -->
+        <aside class="lg:col-span-4 bg-graphite/90 backdrop-blur-md border border-white/10 rounded-3xl p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-sm uppercase tracking-wider text-gold-400">
+              Mapa de Questões
+            </h3>
+            <span id="answeredCounterText" class="text-xs text-gray-400">
+              0 / 100 respondidas
+            </span>
+          </div>
+
+          <!-- Legenda -->
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-gray-400 mb-4 pb-3 border-b border-white/10">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Acerto
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Erro
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-card border border-white/20 inline-block"></span> Pendente
+            </span>
+          </div>
+
+          <!-- Grade de Números -->
+          <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Botões gerados dinamicamente -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TELA 3: RESULTADO FINAL E DESEMPENHO POR TEMA
+    ========================================================== -->
+    <section id="resultScreen" class="hidden max-w-4xl mx-auto animate-question">
+      <div class="bg-graphite/90 backdrop-blur-md border border-gold-500/30 rounded-3xl p-6 sm:p-10 gold-border-glow">
+        <div class="text-center border-b border-white/10 pb-8">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30 mb-3">
+            Relatório de Desempenho — UNIP Direito
+          </span>
+          <h2 id="resultHeadline" class="font-law text-2xl sm:text-4xl font-bold text-white">
+            Simulado Concluído!
+          </h2>
+          <p class="text-sm text-gray-400 mt-1">
+            Teoria Geral do Direito Civil • Prof. Afonso
+          </p>
+
+          <!-- Indicadores Principais -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8">
+            <div class="bg-card border border-gold-500/30 rounded-2xl p-4">
+              <div class="text-xs text-gray-400 uppercase">Nota / Aproveit.</div>
+              <div id="resPercent" class="text-2xl sm:text-3xl font-extrabold text-gold-400 mt-1">0%</div>
+            </div>
+            <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-4">
+              <div class="text-xs text-emerald-300 uppercase">Acertos</div>
+              <div id="resCorrect" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">0</div>
+            </div>
+            <div class="bg-rose-950/40 border border-rose-500/30 rounded-2xl p-4">
+              <div class="text-xs text-rose-300 uppercase">Erros</div>
+              <div id="resWrong" class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-1">0</div>
+            </div>
+            <div class="bg-card border border-white/10 rounded-2xl p-4">
+              <div class="text-xs text-gray-400 uppercase">Em Branco</div>
+              <div id="resUnanswered" class="text-2xl sm:text-3xl font-extrabold text-gray-200 mt-1">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desempenho por Área Temática -->
+        <div class="mt-8">
+          <h3 class="font-bold text-base sm:text-lg text-white mb-4 flex items-center gap-2">
+            <span class="text-gold-400">⚖️</span> Desempenho por Eixo Temático
+          </h3>
+          <div id="topicBreakdown" class="space-y-3">
+            <!-- Barras geradas dinamicamente -->
+          </div>
+        </div>
+
+        <!-- Botões de Ação Pós-Prova -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/10">
+          <button
+            onclick="restartCurrentMode()"
+            class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm bg-gold-500 hover:bg-gold-400 text-obsidian transition shadow-lg cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Novo Simulado Embaralhado</span>
+          </button>
+
+          <button
+            id="btnResultRetryWrong"
+            onclick="startWrongQuiz()"
+            class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm bg-rose-600/25 hover:bg-rose-600/35 text-rose-200 border border-rose-500/40 transition cursor-pointer"
+          >
+            <span>Refazer Apenas Erros (<span id="resWrongBtnCount">0</span>)</span>
+          </button>
+
+          <button
+            onclick="reviewQuizAnswers()"
+            class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-card hover:bg-cardHover text-gray-200 border border-white/15 transition cursor-pointer"
+          >
+            <span>Revisar Gabarito na Prova</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PERSONALIZADO DE CONFIRMAÇÃO (SEM USAR ALERT/CONFIRM NATIVO) -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-graphite border border-gold-500/40 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-question">
+      <h3 id="modalTitle" class="font-law text-lg font-bold text-gold-400">
+        Reiniciar e Embaralhar?
+      </h3>
+      <p id="modalMessage" class="text-sm text-gray-300 mt-2 leading-relaxed">
+        Ao reiniciar, um novo conjunto aleatório de questões será sorteado e todas as alternativas (A, B, C, D) mudarão de posição.
+      </p>
+      <div class="flex justify-end gap-3 mt-6">
+        <button
+          onclick="closeModal()"
+          class="px-4 py-2 rounded-xl text-sm font-medium bg-card hover:bg-cardHover text-gray-300 border border-white/10 cursor-pointer"
+        >
+          Cancelar
+        </button>
+        <button
+          id="modalConfirmBtn"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-gold-500 hover:bg-gold-400 text-obsidian cursor-pointer"
+        >
+          Sim, Embaralhar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="relative z-10 border-t border-white/10 py-5 px-4 text-center text-xs text-gray-500">
+    <p>
+      <span class="text-gold-400 font-semibold">UNIP Direito</span> • Teoria Geral do Direito Civil — <span class="text-gray-300">Prof. Afonso</span>
+    </p>
+    <p class="mt-1">Banco com 150 questões oficiais comentadas e embaralhamento dinâmico.</p>
+  </footer>
+
+  <!-- =========================================================
+       BANCO DE DADOS COMPLETO (150 QUESTÕES) + LÓGICA DO SIMULADO
+  ========================================================== -->
+  <script>
+    /**
+     * Banco completo com as 150 questões extraídas fielmente do documento
+     * "Questionário de Revisão.docx" - Teoria Geral do Direito Civil (Prof. Afonso).
+     */
+    const QUESTION_BANK = [
+      { id: 1, topic: "LINDB e Princípios do CC/2002", q: "O Código Civil de 2002 foi estruturado com base em três princípios fundamentais delineados por Miguel Reale. O princípio que determina a prevalência dos valores coletivos sobre o individualismo estrito, impondo que a posse, a propriedade e os contratos cumpram uma finalidade social, é denominado:", opts: { A: "Repersonalização.", B: "Operabilidade.", C: "Socialidade.", D: "Eticidade." }, ans: "C", exp: "O princípio da Socialidade reflete a superação do individualismo do Código de 1916, subordinando os institutos privados à sua função social." },
+      { id: 2, topic: "LINDB e Princípios do CC/2002", q: "A diretriz da operabilidade, concebida na elaboração do Código Civil de 2002, traduz-se tecnicamente pela:", opts: { A: "Imposição de que todos os contratos sejam celebrados exclusivamente por escritura pública registrada.", B: "Adoção de cláusulas gerais e conceitos jurídicos indeterminados, conferindo maior maleabilidade hermenêutica ao juiz.", C: "Extinção da distinção entre direito potestativo e direito a uma prestação econômica.", D: "Aplicação estrita do método positivista subsuntivo sem qualquer margem de discricionariedade ao magistrado." }, ans: "B", exp: "A operabilidade busca o direito em ação, valendo-se de cláusulas gerais que permitem ao juiz construir a solução adequada no caso concreto." },
+      { id: 3, topic: "LINDB e Princípios do CC/2002", q: "A respeito da vigência das leis no tempo e das disposições do Artigo 1º da Lei de Introdução às Normas do Direito Brasileiro (LINDB), é correto afirmar que, salvo disposição legal em contrário:", opts: { A: "A lei entra em vigor no primeiro dia útil subsequente à data de sua publicação oficial no Diário Oficial.", B: "A vacatio legis geral é de trinta dias para o território nacional e sessenta dias para os estados estrangeiros.", C: "A lei começa a vigorar em todo o território nacional quarenta e cinco dias depois de oficialmente publicada.", D: "A lei tem vigência imediata e automática a partir do momento em que é sancionada pelo Chefe do Poder Executivo." }, ans: "C", exp: "Nos termos do Art. 1º, caput, da LINDB, salvo disposição contrária, a lei começa a vigorar em todo o país 45 dias depois de oficialmente publicada." },
+      { id: 4, topic: "LINDB e Princípios do CC/2002", q: "Nos termos do Artigo 1º, § 3º, da LINDB, se, antes de entrar em vigor uma lei, ocorrer nova publicação de seu texto destinada a corrigir erro material:", opts: { A: "A correção considera-se ato legislativo autônomo e não altera o termo inicial da vigência da lei original.", B: "A lei entrará em vigor imediatamente para não prejudicar as expectativas da sociedade.", C: "O prazo de vacatio legis continuará a correr inalterado a partir da primeira publicação, retificando-se apenas o erro.", D: "O prazo da vacatio legis começará a correr da nova publicação com relação a todo o texto corrigido." }, ans: "D", exp: "Art. 1º, § 3º, da LINDB: 'Se, antes de entrar a lei em vigor, ocorrer nova publicação de seu texto, destinada a correção, o prazo deste artigo e dos parágrafos anteriores começará a correr da nova publicação'." },
+      { id: 5, topic: "LINDB e Princípios do CC/2002", q: "As correções a texto de lei que já se encontrava em vigor, devidamente promulgadas pelo Poder Legislativo, são tratadas pelo ordenamento jurídico como:", opts: { A: "Simples erratas com eficácia retroativa imediata (ex tunc).", B: "Atos administrativos internos de eficácia declaratória.", C: "Lei nova, submetendo-se a novos prazos de publicação e vigência.", D: "Interpretações autênticas que convalidam os atos pretéritos sem vacatio legis." }, ans: "C", exp: "Art. 1º, § 4º, da LINDB: 'As correções a texto de lei já em vigor consideram-se lei nova'." },
+      { id: 6, topic: "LINDB e Princípios do CC/2002", q: "A respeito da obrigatoriedade da lei brasileira no exterior, o Artigo 1º, § 1º, da LINDB estabelece que, nos Estados estrangeiros, a lei nacional, quando admitida:", opts: { A: "Começa a vigorar três meses depois de oficialmente publicada.", B: "Entra em vigor imediatamente após a homologação diplomática pelo Ministério das Relações Exteriores.", C: "Torna-se obrigatória quarenta e cinco dias após sua publicação oficial.", D: "Entra em vigor no prazo improrrogável de cento e oitenta dias após o registro consular." }, ans: "A", exp: "Art. 1º, § 1º, da LINDB: 'Nos Estados, estrangeiros, a obrigatoriedade da lei brasileira, quando admitida, se inicia três meses depois de oficialmente publicada'." },
+      { id: 7, topic: "LINDB e Princípios do CC/2002", q: "Sobre a revogação das normas jurídicas e o Princípio da Continuidade das Leis (Artigo 2º da LINDB), assinale a alternativa correta:", opts: { A: "O desuso prolongado e o costume contra legem revogam formalmente a eficácia da lei escrita.", B: "Não se destinando à vigência temporária, a lei terá vigor até que outra a modifique ou a revogue.", C: "A lei nova, que estabeleça disposições gerais ou especiais a par das já existentes, revoga e modifica a lei anterior de plano.", D: "A revogação de uma lei só pode ocorrer expressamente, sendo vedada a revogação tácita no direito pátrio." }, ans: "B", exp: "Art. 2º, caput, da LINDB: 'Não se destinando à vigência temporária, a lei terá vigor até que outra a modifique ou a revogue'." },
+      { id: 8, topic: "LINDB e Princípios do CC/2002", q: "Dá-se a revogação parcial de uma lei, quando apenas alguns de seus artigos ou parágrafos são suprimidos por lei posterior, o nome técnico de:", opts: { A: "Derrogação.", B: "Desuetudo.", C: "Ab-rogação.", D: "Repristinação." }, ans: "A", exp: "Derrogação é a revogação parcial da lei; Ab-rogação é a revogação total." },
+      { id: 9, topic: "LINDB e Princípios do CC/2002", q: "A respeito do instituto da repristinação na ordem jurídica brasileira (Artigo 2º, § 3º, da LINDB), é correto afirmar que:", opts: { A: "A repristinação é a regra geral no direito privado, dependendo de cláusula expressa apenas para ser afastada.", B: "O efeito repristinatório só é admitido no Direito Tributário e no Direito Administrativo.", C: "A lei revogada restaura-se automaticamente assim que a lei revogadora perde a sua vigência ou é revogada.", D: "Salvo disposição legal em contrário, a lei revogada não se restaura por ter a lei revogadora perdido a sua vigência." }, ans: "D", exp: "Art. 2º, § 3º, da LINDB: 'Salvo disposição em contrário, a lei revogada não se restaura por ter a lei revogadora perdido a vigência'." },
+      { id: 10, topic: "LINDB e Princípios do CC/2002", q: "De acordo com o Artigo 3º da LINDB, 'ninguém se escusa de cumprir a lei, alegando que não a conhece'. Esse dispositivo consagra dogmaticamente o:", opts: { A: "Princípio da presunção absoluta (jure et de jure) do conhecimento da lei em prol da segurança jurídica.", B: "Dever exclusivo dos bacharéis em direito de conhecer as normas civis.", C: "Princípio da retroatividade obrigatória das leis imperativas.", D: "Princípio da voluntariedade normativa subjetiva." }, ans: "A", exp: "O Art. 3º consagra a presunção jurídica de obrigatoriedade geral da lei, sem a qual a ordem social sucumbiria ao livre arbítrio individual." },
+      { id: 11, topic: "LINDB e Princípios do CC/2002", q: "Quando a lei for omissa, o magistrado deverá suprir a lacuna e julgar o caso concreto utilizando os meios de integração normativa dispostos no Artigo 4º da LINDB, que são expressamente:", opts: { A: "Equidade, precedentes sumulados e direito comparado.", B: "Jurisprudência, equidade e doutrina majoritária.", C: "Analogia, costumes e princípios gerais de direito.", D: "Tratados internacionais, princípios morais e costume contra legem." }, ans: "C", exp: "Art. 4º da LINDB: 'Quando a lei for omissa, o juiz decidirá o caso de acordo com a analogia, os costumes e os princípios gerais de direito'." },
+      { id: 12, topic: "LINDB e Princípios do CC/2002", q: "Sobre a aplicação da equidade no ordenamento processual e civil brasileiro (Artigo 140, parágrafo único, do CPC c/c LINDB), é correto assinalar que o juiz:", opts: { A: "Deve preferir a equidade aos textos expressos de lei quando a norma for injusta.", B: "Não pode aplicar equidade em hipótese alguma na jurisdição civil contenciosa.", C: "Pode sempre decidir por equidade, independentemente de previsão legal expressa.", D: "Só decidirá por equidade nos casos expressamente previstos em lei." }, ans: "D", exp: "Art. 140, parágrafo único, do CPC: 'O juiz só decidirá por equidade nos casos previstos em lei'." },
+      { id: 13, topic: "LINDB e Princípios do CC/2002", q: "Na hermenêutica jurídica, o método interpretativo que busca alcançar o verdadeiro sentido da norma investigando a finalidade social e os objetivos práticos visados pelo legislador ao editá-la é denominado:", opts: { A: "Interpretação gramatical ou literal.", B: "Interpretação teleológica ou sociológica.", C: "Interpretação histórica estrita.", D: "Interpretação lógico-sistemática." }, ans: "B", exp: "A interpretação teleológica (consagrada no Art. 5º da LINDB) persegue os fins sociais e as exigências do bem comum a que a lei se destina." },
+      { id: 14, topic: "LINDB e Princípios do CC/2002", q: "O jurista brasileiro do século XIX cuja obra intitulada 'Esboço de Código Civil' foi pioneira ao sistematizar a Parte Geral do Direito Civil e serviu de base direta para o Código Civil Argentino de Vélez Sársfield foi:", opts: { A: "Augusto Teixeira de Freitas.", B: "Clóvis Beviláqua.", C: "Carlos de Carvalho.", D: "Rui Barbosa." }, ans: "A", exp: "Teixeira de Freitas elaborou a Consolidação das Leis Civis (1858) e o célebre 'Esboço', monumento de técnica legislativa reconhecido internacionalmente." },
+      { id: 15, topic: "LINDB e Princípios do CC/2002", q: "O Código Civil de 1916, concebido sob o projeto original de Clóvis Beviláqua, possuía como característica filosófica marcante:", opts: { A: "A adoção ampla e aberta de cláusulas gerais e conceitos jurídicos indeterminados.", B: "O forte viés individualista, patrimonialista e voluntarista, típico do liberalismo do século XIX.", C: "A consagração explícita da função social dos contratos e da dignidade da pessoa humana.", D: "A equiparação imediata de direitos civis plenos entre homens e mulheres no casamento." }, ans: "B", exp: "O CC/1916 refletia a doutrina do liberalismo individualista da época, centrado na autonomia estrita da vontade e na intangibilidade da propriedade privada." },
+      { id: 16, topic: "LINDB e Princípios do CC/2002", q: "A respeito do Direito Intertemporal e da eficácia da lei no tempo (Artigo 6º da LINDB), a lei em vigor terá efeito imediato e geral, respeitados:", opts: { A: "Os interesses econômicos das partes e as normas de ordem privada.", B: "As expectativas de direito e as cláusulas contratuais abusivas.", C: "O ato jurídico perfeito, o direito adquirido e a coisa julgada.", D: "Apenas a soberania nacional e os costumes consolidados." }, ans: "C", exp: "Art. 6º da LINDB: 'A Lei em vigor terá efeito imediato e geral, respeitados o ato jurídico perfeito, o direito adquirido e a coisa julgada'." },
+      { id: 17, topic: "LINDB e Princípios do CC/2002", q: "Considera-se 'ato jurídico perfeito', para os fins de proteção contra a retroatividade da lei nova (Artigo 6º, § 1º, da LINDB):", opts: { A: "Aquele que já se consumou segundo a lei vigente ao tempo em que se efetuou.", B: "A decisão judicial sobre a qual não cabe mais recurso ordinário ou extraordinário.", C: "A promessa unilateral de vontade formulada perante tabelião de notas.", D: "O direito que o seu titular pode exercer de imediato sem qualquer termo inicial." }, ans: "A", exp: "Art. 6º, § 1º, da LINDB: 'Reputa-se ato jurídico perfeito o já consumado segundo a lei vigente ao tempo em que se efetuou'." },
+      { id: 18, topic: "LINDB e Princípios do CC/2002", q: "De acordo com o Artigo 6º, § 2º, da LINDB, consideram-se 'direitos adquiridos':", opts: { A: "Todos os direitos derivados de sentença judicial transitada em julgado há mais de cinco anos.", B: "As meras expectativas de direito geradas pela vigência de lei anterior mais benéfica.", C: "Os direitos cuja fruição dependa de condição suspensiva futura e incerta.", D: "Aqueles que o seu titular, ou alguém por ele, possa exercer, como também aqueles cujo começo do exercício tenha termo pré-fixo, ou condição preestabelecida inalterável a arbítrio de outrem." }, ans: "D", exp: "Definição literal do Art. 6º, § 2º, da LINDB sobre direitos adquiridos." },
+      { id: 19, topic: "LINDB e Princípios do CC/2002", q: "Chama-se 'coisa julgada' ou caso julgado, conforme o Artigo 6º, § 3º, da LINDB:", opts: { A: "O parecer emitido pelo Ministério Público sobre o qual operou a preclusão.", B: "A decisão judicial de que já não caiba recurso.", C: "O acórdão proferido por tribunal que confirme sentença nula de pleno direito.", D: "O laudo pericial aceito expressamente pelas partes em audiência de conciliação." }, ans: "B", exp: "Art. 6º, § 3º, da LINDB: 'Chama-se coisa julgada ou caso julgado a decisão judicial de que já não caiba recurso'." },
+      { id: 20, topic: "LINDB e Princípios do CC/2002", q: "Conforme o Artigo 7º da LINDB, a lei do país em que domiciliada a pessoa determina as regras sobre:", opts: { A: "O começo e o fim da personalidade, o nome, a capacidade e os direitos de família.", B: "A qualificação e os direitos reais relativos aos bens imóveis por ela situados.", C: "A competência internacional privativa dos tribunais brasileiros.", D: "As obrigações tributárias e aduaneiras decorrentes de comércio exterior." }, ans: "A", exp: "Art. 7º, caput, da LINDB: 'A lei do país em que domiciliada a pessoa determina as regras sobre o começo e o fim da personalidade, o nome, a capacidade e os direitos de família'." },
+      { id: 21, topic: "LINDB e Princípios do CC/2002", q: "Para qualificar os bens e regular as relações a eles concernentes, o Artigo 8º da LINDB adota a regra clássica da lex rei sitae, estabelecendo a aplicação da lei:", opts: { A: "Do local em que foi celebrado o primeiro contrato de compra e venda.", B: "Do foro de domicílio do credor da obrigação real.", C: "Do país em que os bens estiverem situados.", D: "Do país da nacionalidade do proprietário." }, ans: "C", exp: "Art. 8º da LINDB: 'Para qualificar os bens e regular as relações a eles concernentes, aplicar-se-á a lei do país em que estiverem situados'." },
+      { id: 22, topic: "LINDB e Princípios do CC/2002", q: "A respeito das obrigações constituídas no exterior, o Artigo 9º da LINDB determina que, para qualificá-las e reger-lhes a substância, aplicar-se-á a lei:", opts: { A: "Do lugar onde a obrigação deve ser judicialmente executada.", B: "Do país eleito obrigatoriamente pela autoridade consular.", C: "Do domicílio do credor da obrigação.", D: "Do país em que forem constituídas (lex loci celebrationis)." }, ans: "D", exp: "Art. 9º, caput, da LINDB: 'Para qualificar e reger as obrigações, aplicar-se-á a lei do país em que se constituírem'." },
+      { id: 23, topic: "LINDB e Princípios do CC/2002", q: "A sucessão por morte ou por ausência obedece, nos termos do Artigo 10 da LINDB, à lei:", opts: { A: "Exclusiva da situação dos bens móveis deixados pelo de cujus.", B: "Do Estado estrangeiro em que residam os herdeiros necessários.", C: "Do país em que domiciliado o defunto ou o desaparecido, qualquer que seja a natureza e a situação dos bens.", D: "Do país de nascimento do autor da herança." }, ans: "C", exp: "Art. 10 da LINDB: 'A sucessão por morte ou por ausência obedece à lei do país em que domiciliado o defunto ou o desaparecido, qualquer que seja a natureza e a situação dos bens'." },
+      { id: 24, topic: "LINDB e Princípios do CC/2002", q: "A ressalva constitucional e da LINDB (Art. 10, § 1º) quanto à sucessão de bens de estrangeiros situados no Brasil garante que:", opts: { A: "Os herdeiros estrangeiros são impedidos de figurar no inventário judicial brasileiro.", B: "Os bens imóveis situados no país serão compulsoriamente nacionalizados em favor da União.", C: "Aplicar-se-á invariavelmente a lei estrangeira do autor da herança, vedada qualquer interferência judicial pátria.", D: "A sucessão será regulada pela lei brasileira em benefício do cônjuge ou dos filhos brasileiros, sempre que não lhes seja mais favorável a lei pessoal do de cujus." }, ans: "D", exp: "Art. 10, § 1º, da LINDB e Art. 5º, XXXI, da CF/88 consagram o princípio da sucessão mais favorável ao cônjuge ou aos filhos brasileiros." },
+      { id: 25, topic: "LINDB e Princípios do CC/2002", q: "O Artigo 17 da LINDB estabelece cláusula de salvaguarda da ordem interna, prevendo que as leis, atos e sentenças de outro país não terão eficácia no Brasil quando ofenderem:", opts: { A: "Apenas as leis processuais sobre citação de partes estrangeiras.", B: "O equilíbrio da balança comercial e o sistema cambial brasileiro.", C: "A soberania nacional, a ordem pública e os bons costumes.", D: "As decisões proferidas exclusivamente pelo Tribunal Marítimo." }, ans: "C", exp: "Art. 17 da LINDB: 'As leis, atos e sentenças de outro país, bem como quaisquer declarações de vontade, não terão eficácia no Brasil, quando ofenderem a soberania nacional, a ordem pública e os bons costumes'." },
+      { id: 26, topic: "Pessoa Natural, Capacidade e Ausência", q: "Conforme o Artigo 2º do Código Civil, o marco formal e inicial da personalidade jurídica civil da pessoa natural é:", opts: { A: "O registro do assento de nascimento no Cartório de Registro Civil.", B: "A concepção no ventre materno.", C: "A nidação do óvulo fecundado na parede uterina.", D: "O nascimento com vida." }, ans: "D", exp: "Art. 2º do CC: 'A personalidade civil da pessoa começa do nascimento com vida; mas a lei põe a salvo, desde a concepção, os direitos do nascituro'." },
+      { id: 27, topic: "Pessoa Natural, Capacidade e Ausência", q: "Para a verificação médica e legal de que o recém-nascido respirou autonomamente fora do ventre materno, adquirindo personalidade civil antes de falecer, a medicina legal utiliza o clássico exame pericial de:", opts: { A: "Ressonância magnética tecidual.", B: "Docimasia hidrostática de Galeno.", C: "Hemograma de cordão umbilical.", D: "Eletroencefalograma neonatal." }, ans: "B", exp: "A docimasia hidrostática de Galeno verifica se o fragmento de tecido pulmonar flutua na água (indicando presença de ar e respiração) ou afunda (natimorto)." },
+      { id: 28, topic: "Pessoa Natural, Capacidade e Ausência", q: "A teoria sobre o nascituro adotada amplamente pela jurisprudência do Superior Tribunal de Justiça (STJ), inclusive para assegurar-lhe indenização por danos morais pela morte de seu pai (REsp 931.556/RS) e direito ao seguro DPVAT, é a:", opts: { A: "Teoria Concepcionista.", B: "Teoria da Ficção Jurídica Pura.", C: "Teoria da Personalidade Condicional.", D: "Teoria Natalista." }, ans: "A", exp: "O STJ consolidou a Teoria Concepcionista, reconhecendo que o nascituro possui direitos da personalidade e dignidade existencial desde a concepção." },
+      { id: 29, topic: "Pessoa Natural, Capacidade e Ausência", q: "Sob o prisma da doutrina concepcionista moderna (Maria Helena Diniz), a capacidade jurídica do nascituro subdivide-se em:", opts: { A: "Capacidade Voluntária e Capacidade Necessária.", B: "Personalidade Formal (direitos existenciais desde a concepção) e Personalidade Material (direitos patrimoniais sob condição do nascimento vivo).", C: "Personalidade Primária (inerente à mãe) e Personalidade Secundária (inerente ao feto).", D: "Capacidade Comercial e Capacidade Política." }, ans: "B", exp: "A personalidade formal garante direitos da personalidade de imediato; a material (sucessão, doações) depende de nascer com vida." },
+      { id: 30, topic: "Pessoa Natural, Capacidade e Ausência", q: "A respeito da situação jurídica do natimorto (feto que nasce sem vida), o Enunciado nº 1 do Conselho da Justiça Federal (CJF) estabelece que:", opts: { A: "A ele são atribuídos certos direitos da personalidade, como direito ao nome, à sepultura digna e à tutela da sua memória.", B: "Ele adquire personalidade patrimonial plena que se transmite automaticamente aos avós.", C: "Suas dívidas e contratos pré-natais devem ser executados em face do espólio.", D: "Não possui nenhuma tutela jurídica no ordenamento brasileiro, sendo tratado como coisa comum." }, ans: "A", exp: "Enunciado 1 do CJF: 'A proteção que o Código defere ao nascituro alcança o natimorto no que concerne aos direitos da personalidade, tais como nome, imagem e sepultura'." },
+      { id: 31, topic: "Pessoa Natural, Capacidade e Ausência", q: "A Lei nº 11.804/2008 disciplina os alimentos gravídicos. Segundo essa norma, com o nascimento da criança com vida, os alimentos gravídicos:", opts: { A: "Convertem-se em pensão alimentícia em favor do menor até que sobrevenha eventual decisão judicial em contrário.", B: "Devem ser integralmente devolvidos ao alimentante caso não tenha havido teste de DNA.", C: "Ficam suspensos até a homologação da partilha dos bens do casal.", D: "Extinguem-se automaticamente, devendo a genitora ajuizar nova ação de alimentos do zero." }, ans: "A", exp: "Art. 6º, parágrafo único, da Lei nº 11.804/2008: com o nascimento com vida, os alimentos gravídicos convertem-se em pensão alimentícia em favor do filho." },
+      { id: 32, topic: "Pessoa Natural, Capacidade e Ausência", q: "Após as profundas alterações introduzidas pelo Estatuto da Pessoa com Deficiência (Lei nº 13.146/2015), o rol dos 'absolutamente incapazes' no Artigo 3º do Código Civil passou a abranger única e exclusivamente:", opts: { A: "Os maiores de 16 e menores de 18 anos.", B: "Os ébrios habituais e os toxicômanos.", C: "Os portadores de deficiência mental severa e os impossibilitados de exprimir vontade.", D: "Os menores de 16 (dezesseis) anos." }, ans: "D", exp: "Art. 3º do CC: 'São absolutamente incapazes de exercer pessoalmente os atos da vida civil os menores de 16 (dezesseis) anos'." },
+      { id: 33, topic: "Pessoa Natural, Capacidade e Ausência", q: "Os atos jurídicos praticados diretamente por pessoa absolutamente incapaz, sem a devida representação legal, são sancionados pelo ordenamento civil (Artigo 166, I, do CC) com a:", opts: { A: "Anulabilidade relativa.", B: "Rescisão contratual automática.", C: "Nulidade absoluta.", D: "Ineficácia temporária sanável." }, ans: "C", exp: "Art. 166, I, do CC: É nulo o negócio jurídico quando celebrado por pessoa absolutamente incapaz." },
+      { id: 34, topic: "Pessoa Natural, Capacidade e Ausência", q: "São considerados pelo Artigo 4º do Código Civil como 'relativamente incapazes' a certos atos ou à maneira de os exercer:", opts: { A: "Os maiores de dezesseis e menores de dezoito anos; os ébrios habituais e os viciados em tóxico; aqueles que por causa transitória ou permanente não puderem exprimir a vontade; e os pródigos.", B: "Os menores de 14 anos e os estrangeiros não domiciliados.", C: "Todas as pessoas com deficiência intelectual moderada ou severa.", D: "Os maiores de 70 anos e os servidores públicos aposentados compulsoriamente." }, ans: "A", exp: "Rol exato dos incisos I a IV do Art. 4º do Código Civil com redação da Lei nº 13.146/2015." },
+      { id: 35, topic: "Pessoa Natural, Capacidade e Ausência", q: "O negócio jurídico celebrado por pessoa relativamente incapaz sem a devida assistência de seu representante legal é considerado (Artigo 171, I, do CC):", opts: { A: "Anulável, podendo ser confirmado pelas partes ou convalidado pelo decurso do tempo.", B: "Válido e eficaz se tiver gerado lucro econômico ao incapaz.", C: "Inexistente juridicamente por ausência de consentimento.", D: "Nulo de pleno direito, insanável e imprescritível." }, ans: "A", exp: "Art. 171, I, do CC: É anulável o negócio jurídico por incapacidade relativa do agente." },
+      { id: 36, topic: "Pessoa Natural, Capacidade e Ausência", q: "De acordo com o Artigo 85 do Estatuto da Pessoa com Deficiência (Lei nº 13.146/2015), a curatela:", opts: { A: "Importa perda automática do direito ao voto e da capacidade testamentária.", B: "Constitui medida extraordinária e restrita estritamente aos atos de conteúdo patrimonial e negocial.", C: "Pode ser decretada de ofício pelo tabelião de notas na lavratura de escrituras.", D: "Atinge indistintamente todos os atos patrimoniais, existenciais, o direito ao corpo e o matrimônio da pessoa curatelada." }, ans: "B", exp: "Art. 85 do Estatuto: 'A curatela afetará tão somente os atos relacionados aos direitos de natureza patrimonial e negocial'." },
+      { id: 37, topic: "Pessoa Natural, Capacidade e Ausência", q: "O procedimento legal pelo qual a pessoa com deficiência elege pelo menos duas pessoas idôneas de sua confiança para lhe prestar apoio na tomada de decisão sobre atos da vida civil (Artigo 1.783-A do CC) denomina-se:", opts: { A: "Assistência curatelar negocial.", B: "Tomada de Decisão Apoiada.", C: "Tutela legal extraordinária.", D: "Interdição parcial compulsória." }, ans: "B", exp: "Conceito exato da Tomada de Decisão Apoiada instituída pelo Estatuto e incorporada no Art. 1.783-A do Código Civil." },
+      { id: 38, topic: "Pessoa Natural, Capacidade e Ausência", q: "A respeito da cessação da incapacidade civil pela emancipação (Artigo 5º, parágrafo único, do CC), assinale a afirmativa correta:", opts: { A: "A emancipação é ato eminentemente precário e revogável a qualquer tempo pelos pais.", B: "O menor emancipado adquire imediatamente capacidade para todos os atos civis e penais.", C: "A emancipação antecipa os efeitos da capacidade civil plena e é dotada de irrevogabilidade.", D: "A emancipação voluntária extingue o dever dos pais de prestar alimentos ao filho." }, ans: "C", exp: "A emancipação civil é definitiva e irrevogável, tornando o jovem capaz para a vida civil (embora mantenha as restrições penais e eleitorais próprias)." },
+      { id: 39, topic: "Pessoa Natural, Capacidade e Ausência", q: "A emancipação voluntária (Artigo 5º, parágrafo único, inciso I, primeira parte, do CC) exige formalmente para sua validade:", opts: { A: "Sentença judicial obrigatória proferida após oitiva do Ministério Público.", B: "Concessão de ambos os pais (ou de um na falta do outro), idade mínima de 16 anos completos e instrumento público, dispensada a homologação judicial.", C: "Idade mínima de 14 anos e averbação perante a Junta Comercial.", D: "Autorização do tutor devidamente homologada pelo juiz da infância e juventude." }, ans: "B", exp: "Art. 5º, parágrafo único, I: concedida pelos pais por instrumento público, independentemente de homologação judicial, se o menor tiver 16 anos completos." },
+      { id: 40, topic: "Pessoa Natural, Capacidade e Ausência", q: "Segundo a jurisprudência pacificada do Superior Tribunal de Justiça (STJ), em caso de dano praticado por menor emancipado voluntariamente por seus pais:", opts: { A: "A responsabilidade civil dos pais é extinta imediatamente com a lavratura da escritura pública de emancipação.", B: "O jovem responde exclusivamente com os bens que adquiriu após a emancipação.", C: "A vítima só poderá acionar os pais se comprovar que a emancipação foi motivada por fraude contra credores.", D: "Os pais continuam respondendo solidariamente pelos atos ilícitos causados pelo filho menor perante terceiros de boa-fé." }, ans: "D", exp: "O STJ pacificou que a emancipação voluntária não exime os pais da responsabilidade solidária por ilícitos cometidos pelo filho menor (para evitar blindagem fática)." },
+      { id: 41, topic: "Pessoa Natural, Capacidade e Ausência", q: "A emancipação do menor de 16 anos completos que se encontra sob tutela (Artigo 5º, parágrafo único, inciso I, segunda parte, do CC):", opts: { A: "Depende de parecer favorável unânime do conselho tutelar do município.", B: "Dá-se por sentença do juiz, ouvido o tutor.", C: "É expressamente vedada pelo Código Civil enquanto não atingida a maioridade.", D: "Pode ser concedida diretamente pelo tutor por escritura pública lavrada em cartório." }, ans: "B", exp: "Para menores sob tutela, a emancipação é necessariamente judicial (sentença do juiz, ouvido o tutor)." },
+      { id: 42, topic: "Pessoa Natural, Capacidade e Ausência", q: "A respeito da emancipação legal decorrente do casamento e das alterações promovidas pela Lei nº 13.811/2019 no Artigo 1.520 do Código Civil:", opts: { A: "A emancipação pelo casamento é nula se sobrevier o divórcio antes dos 18 anos.", B: "Permite-se o casamento de menores de 16 anos em caso de gravidez comprovada.", C: "O casamento antes dos 18 anos não produz nenhum efeito emancipatório no ordenamento civil.", D: "Não é permitido, em qualquer caso, o casamento de quem não atingiu a idade nupcial de 16 anos." }, ans: "D", exp: "A Lei nº 13.811/2019 revogou as exceções do Art. 1.520, tornando peremptória a proibição de casamento abaixo dos 16 anos em qualquer hipótese." },
+      { id: 43, topic: "Pessoa Natural, Capacidade e Ausência", q: "A emancipação legal por colação de grau em curso de ensino superior (Artigo 5º, parágrafo único, inciso III, do CC):", opts: { A: "Pode ser alcançada legitimamente por menor de 18 anos mediante adiantamento escolar via exames supletivos (EJA), segundo o STF.", B: "Aplica-se indistintamente a cursos técnicos de nível médio profissionalizante.", C: "Não admite a burla ao sistema educacional via supletivos para adiantamento forçado de maioridade, consoante entendimento consolidado do STJ e STF.", D: "Exige a idade mínima prévia de 17 anos e autorização dos genitores." }, ans: "C", exp: "Tribunais Superiores consideram ilícita a utilização de EJA/supletivo por menores de 18 anos como mero artifício para forçar colação de grau e antecipar maioridade." },
+      { id: 44, topic: "Pessoa Natural, Capacidade e Ausência", q: "A emancipação legal decorrente de estabelecimento civil ou comercial, ou da existência de relação de emprego (Artigo 5º, parágrafo único, inciso V, do CC), exige cumulativamente que o menor:", opts: { A: "Seja sócio majoritário com capital social integralizado superior a cem salários mínimos.", B: "Exerça cargo público de provimento em comissão.", C: "Tenha completado quatorze anos e conte com anuência formal do Ministério Público do Trabalho.", D: "Tenha completado dezesseis anos e tenha, por essa atividade, economia própria." }, ans: "D", exp: "Art. 5º, p.ú., V: pelo estabelecimento civil ou comercial, ou pela existência de relação de emprego, desde que, em função deles, o menor com dezesseis anos completos tenha economia própria." },
+      { id: 45, topic: "Pessoa Natural, Capacidade e Ausência", q: "No ordenamento jurídico brasileiro contemporâneo, a morte encefálica é o critério legal definitivo para a constatação da morte real, encontrando previsão expressa na:", opts: { A: "Lei nº 9.434/1997 (Lei de Transplantes de Órgãos e Tecidos).", B: "Lei nº 6.015/1973 (Lei de Registros Públicos).", C: "Lei de Introdução às Normas do Direito Brasileiro (LINDB).", D: "Consolidação das Leis do Trabalho (CLT)." }, ans: "A", exp: "O Art. 3º da Lei nº 9.434/1997 estabelece os critérios de parada total e irreversível das funções encefálicas para a declaração da morte." },
+      { id: 46, topic: "Pessoa Natural, Capacidade e Ausência", q: "A respeito da declaração de morte presumida sem decretação prévia de ausência (Artigo 7º do Código Civil), é correto afirmar que ela pode ser requerida quando:", opts: { A: "Houver lavratura de escritura pública de renúncia à personalidade firmada pelos parentes.", B: "A pessoa simplesmente abandonar o domicílio e permanecer três meses sem fazer contato familiar.", C: "For extremamente provável a morte de quem estava em perigo de vida, ou se alguém desaparecido em campanha/guerra não for achado até dois anos após o término da guerra, esgotadas as buscas.", D: "O indivíduo for condenado a pena privativa de liberdade em regime fechado superior a trinta anos." }, ans: "C", exp: "Hipóteses expressas dos incisos I e II e parágrafo único do Art. 7º do Código Civil." },
+      { id: 47, topic: "Pessoa Natural, Capacidade e Ausência", q: "A sentença judicial que declara a morte presumida nos casos do Artigo 7º do Código Civil (sem decretação de ausência) deve obrigatoriamente:", opts: { A: "Fixar a data provável do falecimento.", B: "Determinar o perdimento dos bens em favor do Estado.", C: "Nomear tutor provisório aos herdeiros maiores de idade.", D: "Condicionar a abertura da sucessão ao prazo de vinte anos." }, ans: "A", exp: "Art. 7º, parágrafo único, do CC: 'devendo a sentença fixar a data provável do falecimento'." },
+      { id: 48, topic: "Pessoa Natural, Capacidade e Ausência", q: "Sobre o instituto da comoriência disciplinado no Artigo 8º do Código Civil, assinale a alternativa que apresenta a sua exata definição e consequência jurídica sucessória:", opts: { A: "Presume-se a morte recíproca com reversão obrigatória de todos os patrimônios em favor do Município.", B: "Determina que a viúva herde compulsoriamente os bens do sogro falecido no mesmo acidente.", C: "Ocorre quando duas pessoas falecem no mesmo dia; presume-se que o mais idoso faleceu primeiro, herdando o mais jovem.", D: "Ocorre quando dois ou mais indivíduos falecem na mesma ocasião sem que se possa averiguar quem precedeu aos outros; presumem-se simultaneamente mortos e não há transferência de herança recíproca." }, ans: "D", exp: "Art. 8º do CC: presunção relativa de mortes simultâneas; pela ausência de anterioridade temporal, não há transmissão de direitos sucessórios entre os comorientes." },
+      { id: 49, topic: "Pessoa Natural, Capacidade e Ausência", q: "Durante a primeira fase do processo de ausência, denominada curadoria dos bens do ausente (Artigos 22 a 25 do CC), a finalidade primordial da medida é:", opts: { A: "Declarar a morte presumida do ausente e partilhar seus bens.", B: "Arrecadar e proteger o patrimônio abandonado, administrando-o para resguardar interesses do ausente e credores.", C: "Transferir a propriedade resolúvel dos imóveis aos herdeiros necessários.", D: "Dissolver imediatamente o vínculo conjugal do desaparecido." }, ans: "B", exp: "A 1ª fase (curadoria) tem natureza estritamente protetiva e assecuratória do patrimônio deixado desamparado." },
+      { id: 50, topic: "Pessoa Natural, Capacidade e Ausência", q: "Os interessados poderão requerer a abertura da sucessão provisória (segunda fase da ausência), nos termos do Artigo 26 do Código Civil:", opts: { A: "Decorridos trinta dias do sumiço da pessoa natural.", B: "Imediatamente após a publicação do primeiro edital de convocação pelo juiz.", C: "Decorrido um ano da arrecadação dos bens do ausente, ou três anos se ele deixou procurador ou mandatário.", D: "Somente após o transcurso de dez anos da decretação da curadoria." }, ans: "C", exp: "Prazos do Art. 26 do CC: 1 ano da arrecadação dos bens ou 3 anos se o ausente deixou representante ou procurador." },
+      { id: 51, topic: "Pessoa Natural, Capacidade e Ausência", q: "Na sucessão provisória, para se imitirem na posse dos bens do ausente, os herdeiros devem prestar caução de garantia. Estão dispensados dessa exigência legal (Artigo 30, § 2º, do CC):", opts: { A: "Os herdeiros necessários (ascendentes, descendentes e cônjuge/companheiro).", B: "Os legatários instituídos em testamento particular.", C: "Os herdeiros colaterais até o quarto grau.", D: "Os credores hipotecários e pignoratícios." }, ans: "A", exp: "Art. 30, § 2º, do CC: Os ascendentes, os descendentes e o cônjuge, uma vez provada a sua qualidade de herdeiros, poderão, independentemente de garantia, entrar na posse dos bens do ausente." },
+      { id: 52, topic: "Pessoa Natural, Capacidade e Ausência", q: "Quanto aos frutos e rendimentos dos bens do ausente durante a sucessão provisória (Artigo 33 do CC):", opts: { A: "O cônjuge, ascendente ou descendente imitido na posse faz seus todos os frutos e rendimentos dos bens que lhe couberem.", B: "É vedada a percepção de qualquer fruto pelos herdeiros até a sentença de sucessão definitiva.", C: "Os frutos pertencem exclusivamente ao Poder Público municipal.", D: "Todos os herdeiros devem obrigatoriamente depositar em conta judicial 50% dos rendimentos obtidos." }, ans: "A", exp: "Art. 33 do CC: o herdeiro necessário faz seus 100% dos frutos; os demais herdeiros devem capitalizar metade (Art. 33, caput e parágrafo único)." },
+      { id: 53, topic: "Pessoa Natural, Capacidade e Ausência", q: "A abertura da sucessão definitiva (terceira fase da ausência), marco legal que autoriza a presunção da morte do ausente (Artigo 6º c/c Artigo 37 do CC), pode ser requerida:", opts: { A: "A qualquer momento, desde que comprovada a maioridade de todos os herdeiros.", B: "Cinco anos após a decretação da curadoria dos bens.", C: "Vinte anos após o nascimento do ausente.", D: "Dez anos após passada em julgado a sentença que determinou a abertura da sucessão provisória." }, ans: "D", exp: "Art. 37 do CC: 'Dez anos depois de passada em julgado a sentença que concede a abertura da sucessão provisória, poderão os interessados requerer a sucessão definitiva'." },
+      { id: 54, topic: "Pessoa Natural, Capacidade e Ausência", q: "Também pode ser requerida a sucessão definitiva direta, com declaração de morte presumida do ausente (Artigo 38 do CC), provando-se que ele conta com:", opts: { A: "70 anos de idade e que de dois anos datam as suas últimas notícias.", B: "90 anos de idade e ausência de herdeiros necessários.", C: "60 anos de idade e que de dez anos datam as suas últimas notícias.", D: "80 anos de idade e que de cinco anos datam as suas últimas notícias." }, ans: "D", exp: "Art. 38 do CC: 'Pode-se requerer a sucessão definitiva, também, provando-se que o ausente conta oitenta anos de idade e que de cinco datam as suas últimas notícias dele'." },
+      { id: 55, topic: "Pessoa Natural, Capacidade e Ausência", q: "Se o ausente regressar nos dez anos seguintes à abertura da sucessão definitiva (Artigo 39 do Código Civil):", opts: { A: "O novo casamento de seu ex-cônjuge será automaticamente desfeito pela anulação.", B: "Haverá os bens existentes no estado em que se acharem, os sub-rogados em seu lugar, ou o preço que os herdeiros houverem recebido pelos alienados.", C: "Terá direito à indenização integral por todos os frutos consumidos pelos sucessores.", D: "Não terá direito a reaver nenhum bem, consolidando-se a partilha aos herdeiros de forma absoluta." }, ans: "B", exp: "Art. 39 do CC: o ausente recebe os bens no estado em que se acharem (propriedade resolúvel), não respondendo os herdeiros pelos bens já legitimamente consumidos." },
+      { id: 56, topic: "Direitos da Personalidade", q: "Consoante o Artigo 11 do Código Civil, com exceção dos casos expressamente previstos em lei, os direitos da personalidade são dotados das seguintes características:", opts: { A: "Transmissíveis e renunciáveis, admitindo alienação voluntária onerosa ilimitada.", B: "Disponíveis e renunciáveis por manifestação de vontade perante duas testemunhas.", C: "Intransmissíveis e irrenunciáveis, não podendo o seu exercício sofrer limitação voluntária.", D: "Prescritíveis no prazo geral de dez anos e penhoráveis por dívidas alimentares." }, ans: "C", exp: "Art. 11 do CC: 'Com exceção dos casos previstos em lei, os direitos da personalidade são intransmissíveis e irrenunciáveis, não podendo o seu exercício sofrer limitação voluntária'." },
+      { id: 57, topic: "Direitos da Personalidade", q: "Embora o direito da personalidade seja intransmissível e irrenunciável, a doutrina moderna e a jurisprudência consagram o princípio da 'indisponibilidade relativa', pelo qual:", opts: { A: "Os herdeiros podem alienar a integridade moral do falecido para fins comerciais irrestritos.", B: "Admite-se a cessão voluntária, temporária e parcial do exercício econômico de certos atributos, como imagem e voz.", C: "O indivíduo pode vender definitivamente sua honra e liberdade física em hasta pública.", D: "O titular pode autorizar que terceiros realizem atos de tortura mediante compensação pecuniária." }, ans: "B", exp: "O direito em si é indisponível, mas seu exercício patrimonial pode sofrer cessões temporárias e específicas (ex: contratos publicitários de imagem)." },
+      { id: 58, topic: "Direitos da Personalidade", q: "O Artigo 12 do Código Civil estabelece que se pode exigir que cesse a ameaça, ou a lesão, a direito da personalidade, e reclamar perdas e danos. No caso de pessoa falecida, têm legitimação para requerer essa tutela (Art. 12, p.ú., e Art. 20, p.ú.):", opts: { A: "Qualquer cidadão do município em que residia o de cujus mediante ação popular.", B: "O testamenteiro e o síndico da massa falida exclusivamente.", C: "O cônjuge sobrevivente, ou qualquer parente em linha reta, ou colateral até o quarto grau.", D: "Apenas os herdeiros necessários descendentes de primeiro grau." }, ans: "C", exp: "Arts. 12, p.ú., e 20, p.ú., do CC consagram a legitimação do cônjuge/companheiro e parentes em linha reta ou colaterais até o 4º grau (tutela por ricochete da memória dos mortos)." },
+      { id: 59, topic: "Direitos da Personalidade", q: "A respeito dos atos de disposição do próprio corpo em vida, o Artigo 13 do Código Civil estabelece que, salvo por exigência médica, defeso é o ato:", opts: { A: "Que consistir em tatuagem temporária ou colocação de piercings auriculares.", B: "Quando importar diminuição permanente da integridade física, ou contrariar os bons costumes.", C: "Que importar aumento de massa muscular por suplementação alimentar esportiva.", D: "De doação gratuita de sangue e medula óssea a hospitais públicos credenciados." }, ans: "B", exp: "Art. 13 do CC: 'Salvo por exigência médica, defeso é o ato de disposição do próprio corpo, quando importar diminuição permanente da integridade física, ou contrariar os bons costumes'." },
+      { id: 60, topic: "Direitos da Personalidade", q: "Nos termos do Artigo 13, parágrafo único, do Código Civil, a disposição do próprio corpo com objetivo científico ou para fins de transplante entre vivos:", opts: { A: "É permitida na forma da lei especial (Lei nº 9.434/1997), desde que gratuita e referente a órgãos duplos ou partes regeneráveis.", B: "Depende de autorização expressa e indelegável do Presidente da República.", C: "Pode ser ajustada mediante remuneração financeira prévia pactuada pelas partes.", D: "É expressamente proibida em qualquer hipótese pelo ordenamento civil brasileiro." }, ans: "A", exp: "A doação inter vivos de órgãos é disciplinada pela Lei nº 9.434/1997, sendo estritamente gratuita e restrita a órgãos duplos ou partes que não inviabilizem a vida do doador." },
+      { id: 61, topic: "Direitos da Personalidade", q: "É válida a disposição gratuita do próprio corpo, no todo ou em parte, para depois da morte, com objetivo científico, ou altruístico (Artigo 14 do Código Civil). Esse ato de disposição:", opts: { A: "Pode ser livremente revogado a qualquer tempo pelo disponente.", B: "Exige concordância unânime de todos os credores da pessoa antes de falecer.", C: "Só tem validade se constar em testamento público lavrado por instrumento notarial.", D: "É irrevogável e irretratável a partir do momento em que for assinado perante o médico." }, ans: "A", exp: "Art. 14, parágrafo único, do CC: 'O ato de disposição pode ser livremente revogado a qualquer tempo'." },
+      { id: 62, topic: "Direitos da Personalidade", q: "O Artigo 15 do Código Civil dispõe textualmente que: 'Ninguém pode ser constrangido a submeter-se, com risco de vida, a tratamento médico ou a intervenção cirúrgica'. Esse dispositivo legal fundamenta diretamente:", opts: { A: "A obrigatoriedade de transfusão de sangue compulsória para todos os cidadãos em hospitais.", B: "A legalização expressa da eutanásia ativa mediante contrato particular.", C: "O princípio do consentimento livre e esclarecido e a validade jurídica das diretivas antecipadas de vontade (testamento vital).", D: "O poder absoluto do médico de decidir e impor tratamentos cirúrgicos contra a vontade do paciente." }, ans: "C", exp: "O Art. 15 consagra a autonomia privada existencial do paciente capaz em recusar tratamentos invasivos de risco após devidamente informado." },
+      { id: 63, topic: "Direitos da Personalidade", q: "No julgamento conjunto dos Recursos Extraordinários 1.212.272 (Tema 1.069) e 979.742, o Plenário do Supremo Tribunal Federal (STF) fixou que o paciente adulto e capaz:", opts: { A: "Comete ato ilícito contra a família se recusar cirurgias indicadas pela equipe médica.", B: "Não pode recusar transfusão de sangue por motivo religioso se houver risco iminente de morte.", C: "Pode autorizar que os médicos recusem socorro médico obrigatório aos seus filhos menores de idade.", D: "Tem o direito subjetivo de recusar procedimentos médicos com sangue por convicção religiosa e de optar por tratamentos alternativos disponíveis no SUS." }, ans: "D", exp: "O STF fixou a tese garantindo a autonomia existencial e a liberdade religiosa do paciente capaz para recusar transfusão de sangue e exigir terapias alternativas no SUS." },
+      { id: 64, topic: "Direitos da Personalidade", q: "Toda pessoa tem direito ao nome, nele compreendidos o prenome e o sobrenome (Artigo 16 do CC). O Artigo 17 do Código Civil veda taxativamente:", opts: { A: "O uso do nome de outrem em propaganda comercial sem a necessária autorização.", B: "A alteração imotivada do prenome após os dezoito anos de idade.", C: "A adoção de nomes de santos ou personagens históricos bíblicos.", D: "O emprego de apelidos públicos notórios em campanhas políticas." }, ans: "A", exp: "Art. 17 do CC: 'O nome da pessoa não pode ser empregado por outrem em publicações ou representações que a exponham ao desprezo público, ainda quando não haja intenção difamatória'." },
+      { id: 65, topic: "Direitos da Personalidade", q: "O pseudônimo adotado para atividades lícitas goza da seguinte condição jurídica perante o ordenamento civil (Artigo 19 do Código Civil):", opts: { A: "Não titulariza tutela jurídica contra difamação ou contrafação comercial.", B: "Goza da mesma proteção que se dá ao nome oficial da pessoa natural.", C: "Exige registro prévio e obrigatório no Conselho de Segurança Nacional para ser tutelado.", D: "Possui apenas proteção tributária perante a Receita Federal do Brasil." }, ans: "B", exp: "Art. 19 do CC: 'O pseudônimo adotado para atividades lícitas goza da proteção que se dá ao nome'." },
+      { id: 66, topic: "Direitos da Personalidade", q: "A Lei nº 14.382/2022 promoveu uma profunda transformação no regime do nome civil na Lei de Registros Públicos (Lei nº 6.015/1973), ao estabelecer em seu Artigo 56 que:", opts: { A: "O prenome tornou-se absolutamente imutável por toda a existência da pessoa natural.", B: "A alteração de prenome continua a exigir processo judicial contencioso com parecer do Ministério Público.", C: "A mudança de prenome só pode ser pleiteada entre os 18 e 19 anos de idade, sob pena de decadência definitiva.", D: "A pessoa registrada, após atingir a maioridade (18 anos), poderá requerer a alteração de seu prenome diretamente em cartório, de forma imotivada e extrajudicial." }, ans: "D", exp: "A Lei nº 14.382/2022 permitiu a alteração imotivada do prenome diretamente no RCPN por qualquer pessoa maior de 18 anos, desjudicializando o procedimento." },
+      { id: 67, topic: "Direitos da Personalidade", q: "A inovação do Artigo 55, § 2º, da Lei de Registros Públicos (introduzida pela Lei nº 14.382/2022) quanto ao registro do recém-nascido assegura aos pais:", opts: { A: "A faculdade de registrar o filho com nomes manifestamente ofensivos sem censura do registrador.", B: "A possibilidade de suprimir o sobrenome de ambos os genitores da certidão de nascimento.", C: "A isenção permanente de qualquer documento de identificação até os dez anos de idade.", D: "O direito de arrependimento para alterar o prenome do bebê diretamente no cartório no prazo de até quinze dias após o registro." }, ans: "D", exp: "Art. 55, § 2º, da LRP: em caso de oposição consensual dos genitores, é possível retificar o prenome no prazo de até 15 dias após a lavratura." },
+      { id: 68, topic: "Direitos da Personalidade", q: "No julgamento histórico da Ação Direta de Inconstitucionalidade nº 4.275/DF (ADI 4.275), o Supremo Tribunal Federal reconheceu que a pessoa transgênero tem o direito de alterar seu prenome e gênero no registro civil:", opts: { A: "Apenas se obtiver laudo psiquiátrico favorável que ateste transtorno de identidade de gênero.", B: "Exclusivamente mediante ação judicial contenciosa com intervenção de perito oficial.", C: "Diretamente no Cartório de Registro Civil (RCPN), sem necessidade de cirurgia, laudos periciais ou autorização judicial.", D: "Somente após realizar com sucesso a cirurgia de redesignação sexual (transgenitalização)." }, ans: "C", exp: "O STF consagrou o direito fundamental à autoidentificação de gênero diretamente pela via administrativa/extrajudicial sem qualquer requisito médico invasivo." },
+      { id: 69, topic: "Direitos da Personalidade", q: "A Súmula 403 do Superior Tribunal de Justiça (STJ) versa sobre a proteção jurídica ao direito à imagem da pessoa natural, fixando a seguinte tese:", opts: { A: "A indenização por violação de imagem só é devida se comprovada a quebra de sigilo fiscal.", B: "A imagem de pessoas públicas não possui qualquer proteção contra exploração lucrativa de terceiros.", C: "Independe de prova do prejuízo a indenização pela publicação não autorizada de imagem de pessoa com fins econômicos ou comerciais.", D: "O uso de imagem em matéria jornalística sempre exige indenização pecuniária prévia." }, ans: "C", exp: "Súmula 403 do STJ: 'Independe de prova do prejuízo a indenização pela publicação não autorizada de imagem de pessoa com fins econômicos ou comerciais' (dano in re ipsa)." },
+      { id: 70, topic: "Direitos da Personalidade", q: "No julgamento da ADI 4.815/DF, de relatoria da Ministra Cármen Lúcia, o Plenário do Supremo Tribunal Federal declarou a inexigibilidade de autorização prévia para a publicação de biografias de pessoas públicas, fundamentando-se na:", opts: { A: "Regra do Código Civil de 1916 que permitia invasão irrestrita à vida privada.", B: "Incompatibilidade da censura prévia com as liberdades constitucionais de expressão, pensamento e informação (Artigo 220 da CF/88).", C: "Extinção da responsabilidade civil por danos morais na atividade editorial e literária.", D: "Ausência de direitos da personalidade para quem exerce vida pública ou artística." }, ans: "B", exp: "O STF fixou que exigir autorização prévia equivale à censura prévia vedada pela CF/88, respondendo o autor a posteriori por eventuais excessos." },
+      { id: 71, topic: "Direitos da Personalidade", q: "A Teoria das Esferas Concêntricas da Intimidade, formulada pelo jurista Heinrich Hubmann, estrutura a proteção da vida privada em três círculos concêntricos de proteção gradativa, quais sejam:", opts: { A: "Círculo Penal, Círculo Tributário e Círculo Civilístico.", B: "Esfera da Vida Privada (ampla/social), Esfera da Intimidade (familiar/confidencial) e Esfera do Segredo (núcleo duro inviolável).", C: "Esfera Pública, Esfera Corporativa e Esfera Governamental.", D: "Esfera Moral, Esfera Patrimonial e Esfera Sucessória." }, ans: "B", exp: "Hubmann divide a privacidade em: Esfera Privada (relações externas), Esfera da Intimidade (círculo de confiança íntima) e Esfera do Segredo (núcleo absoluto e inviolável)." },
+      { id: 72, topic: "Direitos da Personalidade", q: "O Artigo 21 do Código Civil estabelece que 'a vida privada da pessoa natural é inviolável, e o juiz, a requerimento do interessado, adotará as providências necessárias para impedir ou fazer cessar ato contrário a esta norma'. A ordem constitucional (Artigo 5º, X, da CF/88) assegura em caso de sua violação:", opts: { A: "O direito à indenização pelo dano material ou moral decorrente de sua violação.", B: "Apenas o direito de retratação pública sem qualquer repercussão indenizatória.", C: "A perda imediata dos direitos políticos do infrator.", D: "O perdimento compulsório das redes sociais em favor do Estado." }, ans: "A", exp: "Art. 5º, X, da CF/88: 'são invioláveis a intimidade, a vida privada, a honra e a imagem das pessoas, assegurado o direito a indenização pelo dano material ou moral decorrente de sua violação'." },
+      { id: 73, topic: "Direitos da Personalidade", q: "Em relação à honra da pessoa natural, a doutrina civilista distingue a 'honra subjetiva' da 'honra objetiva'. A honra subjetiva consubstancia:", opts: { A: "A reputação, a boa fama e a consideração de que a pessoa desfruta perante a sociedade.", B: "O histórico de crédito positivo arquivado nas instituições bancárias.", C: "O juízo de valor que o próprio indivíduo faz de sua dignidade, decoro e autoestima moral.", D: "A quantidade de seguidores e curtidas que a pessoa mantém nas plataformas virtuais." }, ans: "C", exp: "Honra subjetiva é a autoestima e o sentimento de dignidade própria; Honra objetiva é a consideração social e reputação perante terceiros." },
+      { id: 74, topic: "Direitos da Personalidade", q: "A respeito do 'Direito ao Esquecimento', o Supremo Tribunal Federal, ao julgar o Tema 786 de Repercussão Geral (RE 1.010.606), fixou a seguinte tese vinculante:", opts: { A: "É plenamente compatível com a Constituição o direito de impedir a transmissão de fatos verídicos licitamente obtidos se ocorridos há mais de vinte anos.", B: "As emissoras de televisão são obrigadas a indenizar as famílias de vítimas sempre que reexibirem reportagens de crimes do passado.", C: "Todos os criminosos reabilitados têm direito absoluto à exclusão de seus nomes dos arquivos históricos de jornais.", D: "É incompatível com a Constituição a ideia de um direito ao esquecimento que autorize a proibição genérica da divulgação de fatos verídicos e licitamente obtidos veiculados em meios de comunicação." }, ans: "D", exp: "O STF rejeitou o acolhimento genérico do direito ao esquecimento, prestigiando a liberdade de informação histórica e o direito de acesso à memória coletiva." },
+      { id: 75, topic: "Direitos da Personalidade", q: "A respeito da indenização por abandono afetivo parental, a jurisprudência consolidada do Superior Tribunal de Justiça (STJ) assenta que a condenação civil:", opts: { A: "Fundamenta-se no descumprimento ilícito do dever jurídico de cuidado, amparo moral e convivência imposto pelo poder familiar.", B: "Decorre da imposição coercitiva do dever de amar o filho biológico.", C: "Só pode ser pleiteada enquanto o filho for menor de doze anos de idade.", D: "É expressamente vedada por implicar a mercantilização indevida das relações de afeto familiar." }, ans: "A", exp: "STJ (Rel. Min. Nancy Andrighi): o dever que se sanciona não é o de amar (inviolável), mas o dever jurídico de cuidado exigido pela ordem civil-constitucional." },
+      { id: 76, topic: "Direitos da Personalidade", q: "De acordo com o Artigo 18 do Código Civil, ninguém pode empregar o nome de outra pessoa em:", opts: { A: "Contratos bancários regulares.", B: "Publicações que a exponham ao desprezo público, mesmo sem intenção difamatória.", C: "Petições judiciais de defesa.", D: "Certidões de casamento de terceiros." }, ans: "B", exp: "Art. 18 do CC veda a exposição do nome alheio ao desprezo público." },
+      { id: 77, topic: "Direitos da Personalidade", q: "O direito à imagem comporta a distinção clássica entre 'imagem-retrato' e 'imagem-atributo'. A imagem-atributo compreende:", opts: { A: "O conjunto de qualidades morais, profissionais e intelectuais socialmente projetadas pelo indivíduo.", B: "O tamanho do arquivo digital da imagem.", C: "A moldura do quadro artístico.", D: "A reprodução física dos traços fisionômicos em foto ou pintura." }, ans: "A", exp: "Imagem-retrato é a fisionomia física; Imagem-atributo é a valoração social e profissional da pessoa." },
+      { id: 78, topic: "Direitos da Personalidade", q: "O consentimento prestado para uso de imagem e direitos da personalidade:", opts: { A: "Transfere a titularidade definitiva do direito.", B: "Não pode ser formalizado por escrito.", C: "Presume-se amplo, perpétuo e extensivo a qualquer tipo de publicidade futura.", D: "Deve ser interpretado restritivamente, não se estendendo a finalidades diversas das expressamente pactuadas." }, ans: "D", exp: "Negócios sobre direitos da personalidade interpretam-se estritamente, sendo nula a cessão abusiva." },
+      { id: 79, topic: "Direitos da Personalidade", q: "Nas diretivas antecipadas de vontade (testamento vital), o paciente capaz estabelece instruções sobre tratamentos futuros. São nulas as disposições que:", opts: { A: "Indiquem procurador de saúde para manifestar vontade.", B: "Determinem a prática de eutanásia ativa ou atos expressamente vedados pela legislação penal brasileira.", C: "Determinem a recusa a tratamentos desproporcionais e invasivos de suporte vital.", D: "Sejam formalizadas por escritura pública." }, ans: "B", exp: "Diretivas que imponham condutas tipificadas como crime (eutanásia) são nulas de pleno direito." },
+      { id: 80, topic: "Direitos da Personalidade", q: "No caso de violência contra a memória de pessoa falecida, os herdeiros que ingressam em juízo pleiteando reparação moral exercem pretensão indenizatória fundada em:", opts: { A: "Direito da personalidade titularizado pelo próprio cadáver.", B: "Direito autoral privativo.", C: "Dano moral próprio, reflexo ou por ricochete, sofrido pelos parentes em virtude da dor da ofensa ao falecido.", D: "Direito de crédito transmitido via testamento." }, ans: "C", exp: "O dano atinge a esfera moral dos parentes sobreviventes (tutela por ricochete / reflexa)." },
+      { id: 81, topic: "Direitos da Personalidade", q: "A proteção legal aos direitos da personalidade aplica-se às pessoas com deficiência mental de modo a:", opts: { A: "Transferir seus direitos personalíssimos ao curador.", B: "Submetê-las a tratamento médico compulsório a critério da família.", C: "Assegurar-lhes a plena titularidade de seus direitos existenciais, reprodutivos e ao próprio corpo, vedada esterilização compulsória sem estrita previsão legal.", D: "Impedir que manifestem qualquer vontade corporal ou afetiva." }, ans: "C", exp: "O Estatuto garante autonomia existencial e veda supressão de direitos reprodutivos pela curatela." },
+      { id: 82, topic: "Direitos da Personalidade", q: "A cirurgia de redesignação sexual e as intervenções médicas reparadoras encontram respaldo no Artigo 13 do Código Civil sob a excludente de:", opts: { A: "Prescrição aquisitiva corporal.", B: "Exigência médica.", C: "Consentimento tácito da vizinhança.", D: "Bons costumes universais." }, ans: "B", exp: "Art. 13 do CC ressalva expressamente a 'exigência médica' para intervenções no corpo humano." },
+      { id: 83, topic: "Direitos da Personalidade", q: "A revogabilidade da disposição gratuita do corpo post mortem para fins científicos (Artigo 14 do CC):", opts: { A: "Gera o dever de indenizar a universidade beneficiária.", B: "Só tem eficácia se realizada perante duas testemunhas médicas.", C: "Pode ser manifestada livremente pelo indivíduo a qualquer tempo, sem ônus.", D: "Depende de autorização judicial prévia." }, ans: "C", exp: "Art. 14, p.ú., do CC: o ato pode ser revogado a qualquer tempo sem qualquer condicionante." },
+      { id: 84, topic: "Direitos da Personalidade", q: "Na colisão entre a liberdade de imprensa e o direito à intimidade de pessoa envolvida em fato criminoso, o juiz deve solucionar o caso mediante:", opts: { A: "A concessão automática de censura prévia liminar.", B: "Aplicação mecânica da preferência temporal da norma.", C: "A anulação das reportagens de todo o arquivo público.", D: "Ponderação de interesses e proporcionalidade, buscando a concordância prática sem censura prévia." }, ans: "D", exp: "A técnica da ponderação (Art. 489, § 2º, CPC) equilibra as normas fundamentais em tensão." },
+      { id: 85, topic: "Direitos da Personalidade", q: "A desindexação de motores de busca na internet (como o Google), segundo a jurisprudência do STJ:", opts: { A: "É medida absolutamente vedada em qualquer caso.", B: "Pode ser realizada genericamente para apagar todas as notícias de processos judiciais.", C: "Depende de autorização do Procon.", D: "Constitui medida excepcional admissível quando o conteúdo associado for manifestamente ilícito, difamatório ou ofensivo à intimidade, com indicação precisa da URL." }, ans: "D", exp: "O STJ e o Marco Civil admitem a quebra de links/desindexação em hipóteses de manifesta ilicitude mediante URL específica." },
+      { id: 86, topic: "Direitos da Personalidade", q: "Em relação aos direitos da personalidade, a regra geral quanto à prescrição da pretensão reparatória por danos morais (Artigo 206, § 3º, V, do CC) é o prazo de:", opts: { A: "Três anos.", B: "Um ano.", C: "Dez anos.", D: "Cinco anos." }, ans: "A", exp: "Art. 206, § 3º, V, do CC: prescreve em 3 anos a pretensão de reparação civil." },
+      { id: 87, topic: "Direitos da Personalidade", q: "Enquanto o filho menor de 18 anos estiver sob o poder familiar de seus pais, o prazo prescricional para pleitear indenização civil por abandono ou ilícito familiar:", opts: { A: "Corre normalmente a partir do dano.", B: "Não corre a prescrição contra ele (Artigo 197, II, do Código Civil).", C: "Prescreve em seis meses.", D: "É reduzido pela metade." }, ans: "B", exp: "Art. 197, II, do CC: não corre a prescrição entre ascendentes e descendentes durante o poder familiar." },
+      { id: 88, topic: "Direitos da Personalidade", q: "A utilização de inteligência artificial para criar 'deepfakes' manipulando a imagem e a voz de pessoa viva ou falecida sem autorização:", opts: { A: "Constitui manifesto ilícito civil violador dos direitos à imagem e voz, gerando tutela inibitória e dever indenizatório.", B: "Não enseja dano moral se a pessoa não for artista.", C: "É ato lícito sob a égide da liberdade de programação.", D: "Gera apenas sanção administrativa da Anatel." }, ans: "A", exp: "O uso desautorizado de imagem/voz manipulada viola gravemente os Arts. 11 e 20 do Código Civil." },
+      { id: 89, topic: "Direitos da Personalidade", q: "A transmissão post mortem de dados digitais, senhas e redes sociais do falecido (herança digital) envolve tensão entre:", opts: { A: "Direito tributário e direito aduaneiro.", B: "Apenas o direito falimentar.", C: "Direito urbanístico e registral.", D: "O princípio da saisine (patrimônio) e a tutela post mortem da intimidade e do sigilo de correspondência do de cujus." }, ans: "D", exp: "A herança digital confronta a transmissão hereditária com a privacidade das mensagens e intimidade do morto." },
+      { id: 90, topic: "Direitos da Personalidade", q: "O fornecimento de informações cadastrais verídicas aos órgãos de proteção ao crédito (Serasa/SPC):", opts: { A: "Viola a intimidade e a privacidade da pessoa natural.", B: "Só pode ocorrer mediante sentença penal condenatória.", C: "Constitui exercício regular de direito do credor, desde que precedido da devida notificação ao consumidor (Súmula 359 do STJ).", D: "Gera dano moral automático in re ipsa." }, ans: "C", exp: "A inscrição devida de inadimplente é exercício regular de direito, exigida prévia notificação." },
+      { id: 91, topic: "Pessoa Jurídica e Domicílio", q: "A respeito da autonomia patrimonial da pessoa jurídica, o Artigo 49-A do Código Civil (incluído pela Lei nº 13.874/2019) preceitua que:", opts: { A: "A pessoa jurídica se confunde juridicamente com a pessoa física de seus sócios fundadores.", B: "A pessoa jurídica não se confunde com os seus sócios, associados, instituidores ou administradores.", C: "Os bens dos sócios respondem solidariamente e de plano por todas as dívidas sociais.", D: "A autonomia patrimonial é vedada para microempresas." }, ans: "B", exp: "Art. 49-A do CC consagra expressamente o princípio da separação patrimonial da pessoa jurídica." },
+      { id: 92, topic: "Pessoa Jurídica e Domicílio", q: "A teoria que concebe a pessoa jurídica como mera abstração fictícia criada pelo legislador, desprovida de realidade orgânica, é a:", opts: { A: "Teoria da Ficção Legal de Savigny.", B: "Teoria da Realidade Técnica de Ferrara.", C: "Teoria da Realidade Orgânica de Gierke.", D: "Teoria Concepcionista." }, ans: "A", exp: "A Teoria da Ficção Legal (Savigny) sustenta que a PJ é pura criação artificial do direito positivo." },
+      { id: 93, topic: "Pessoa Jurídica e Domicílio", q: "A teoria adotada majoritariamente pelo ordenamento jurídico brasileiro (Clóvis Beviláqua, Ferrara e Miguel Reale) quanto à natureza da PJ é a:", opts: { A: "Teoria Individualista estrita.", B: "Teoria da Realidade Objetiva pura.", C: "Teoria da Realidade Técnica (a pessoa jurídica é uma realidade sociológica personalizada pela técnica estatal).", D: "Teoria da Ficção Legal." }, ans: "C", exp: "O Brasil adota a Teoria da Realidade Técnica: realidade social disciplinada pela técnica registral." },
+      { id: 94, topic: "Pessoa Jurídica e Domicílio", q: "Conforme o Artigo 45 do Código Civil, começa a existência legal das pessoas jurídicas de direito privado com:", opts: { A: "A inscrição do ato constitutivo no respectivo registro competente.", B: "A assinatura do contrato pelos sócios em cartório de notas.", C: "O primeiro pagamento de tributo perante a Receita Federal.", D: "A eleição de sua diretoria executiva." }, ans: "A", exp: "Art. 45 do CC: a existência legal inicia-se com a inscrição do ato constitutivo no respectivo registro." },
+      { id: 95, topic: "Pessoa Jurídica e Domicílio", q: "O órgão de registro competente para a inscrição dos atos constitutivos das 'sociedades empresárias' no Brasil é:", opts: { A: "A Delegacia da Receita Federal.", B: "O Cartório de Registro Civil das Pessoas Jurídicas (RCPJ).", C: "O Conselho Seccional da OAB.", D: "A Junta Comercial da respectiva unidade federativa." }, ans: "D", exp: "Sociedades empresárias registram-se na Junta Comercial (Art. 967 do CC)." },
+      { id: 96, topic: "Pessoa Jurídica e Domicílio", q: "O registro competente para as associações civis, fundações privadas e sociedades simples é:", opts: { A: "A Junta Comercial.", B: "O Ministério da Economia.", C: "O Cartório de Registro Civil das Pessoas Jurídicas (RCPJ).", D: "O Tribunal de Contas da União." }, ans: "C", exp: "Associações, fundações e sociedades simples são registradas no RCPJ (Art. 1.150 do CC)." },
+      { id: 97, topic: "Pessoa Jurídica e Domicílio", q: "O direito de anular a constituição das pessoas jurídicas de direito privado, por defeito do ato respectivo, decai em (Artigo 45, parágrafo único, do CC):", opts: { A: "Cinco anos da fundação.", B: "Três anos, contado o prazo da publicação de sua inscrição no registro.", C: "Um ano.", D: "Dez anos." }, ans: "B", exp: "Art. 45, parágrafo único, do CC: 'Decai em três anos o direito de anular a constituição...'." },
+      { id: 98, topic: "Pessoa Jurídica e Domicílio", q: "São pessoas jurídicas de direito público interno, nos termos do Artigo 41 do Código Civil:", opts: { A: "As fundações privadas e os partidos políticos.", B: "A União; os Estados, o Distrito Federal e os Territórios; os Municípios; as autarquias; e as demais entidades de caráter público criadas por lei.", C: "As nações estrangeiras e a Santa Sé.", D: "As sociedades anônimas de capital aberto." }, ans: "B", exp: "Rol literal do Art. 41 do Código Civil sobre PJs de direito público interno." },
+      { id: 99, topic: "Pessoa Jurídica e Domicílio", q: "São pessoas jurídicas de direito privado expressamente enumeradas no Artigo 44 do Código Civil:", opts: { A: "União, Estados e Municípios.", B: "As autarquias federais e os consulados.", C: "Apenas as sociedades de economia mista.", D: "As associações; as sociedades; as fundações; as organizações religiosas; os partidos políticos; e as empresas individuais de responsabilidade limitada." }, ans: "D", exp: "Rol do Art. 44 do Código Civil." },
+      { id: 100, topic: "Pessoa Jurídica e Domicílio", q: "Conforme a Súmula 227 do STJ, a pessoa jurídica:", opts: { A: "Pode sofrer dano moral, o qual se restringe à violação de sua honra objetiva (reputação e imagem de mercado).", B: "Não pode sofrer dano moral sob nenhuma hipótese.", C: "Só sofre dano moral se for estatal.", D: "Tem honra subjetiva e autoestima moral idêntica à da pessoa física." }, ans: "A", exp: "Súmula 227 do STJ: 'A pessoa jurídica pode sofrer dano moral' (atingindo sua honra objetiva)." },
+      { id: 101, topic: "Pessoa Jurídica e Domicílio", q: "São entes despersonalizados dotados de capacidade processual para estar em juízo (Artigo 75 do CPC), EXCETO:", opts: { A: "A massa falida.", B: "A sociedade anônima devidamente registrada na Junta Comercial.", C: "O espólio.", D: "O condomínio edilício." }, ans: "B", exp: "A sociedade anônima registrada possui personalidade jurídica plena, não sendo ente despersonalizado." },
+      { id: 102, topic: "Pessoa Jurídica e Domicílio", q: "Nas sociedades não personificadas ou sociedades de fato (sem registro no órgão competente - Arts. 986 a 990 do CC):", opts: { A: "As dívidas extinguem-se com a dissolução.", B: "Os sócios não respondem pelas dívidas comuns.", C: "Os bens sociais respondem pelos débitos e os sócios respondem solidária e ilimitadamente, excluído o benefício de ordem para quem contratou.", D: "A sociedade possui plena personalidade jurídica tácita." }, ans: "C", exp: "Arts. 986-990 do CC: responsabilidade solidária e ilimitada dos sócios de sociedades em comum." },
+      { id: 103, topic: "Pessoa Jurídica e Domicílio", q: "O Artigo 50 do Código Civil disciplina a desconsideração da personalidade jurídica no Direito Civil, exigindo para sua aplicação a caracterização de:", opts: { A: "Mero inadimplemento ou falta de saldo em conta corrente.", B: "Decurso do prazo de cinco anos de atividade.", C: "Mera insolvência civil da sociedade.", D: "Abuso da personalidade jurídica, caracterizado pelo desvio de finalidade ou pela confusão patrimonial (Teoria Maior)." }, ans: "D", exp: "Art. 50 do CC adota a Teoria Maior, exigindo prova de desvio de finalidade (§ 1º) ou confusão patrimonial (§ 2º)." },
+      { id: 104, topic: "Pessoa Jurídica e Domicílio", q: "A Teoria Menor da desconsideração da personalidade jurídica, segundo a qual basta a mera insolvência da pessoa jurídica para atingir bens dos sócios, aplica-se:", opts: { A: "No Direito Falimentar exclusivamente.", B: "Nas causas de direito marítimo.", C: "Nas relações cíveis e empresariais comuns regidas pelo Código Civil.", D: "Nas relações de consumo (Art. 28, § 5º, do CDC) e nas infrações ambientais (Lei nº 9.605/1998)." }, ans: "D", exp: "A Teoria Menor é excepcional, admitida no CDC e no Direito Ambiental." },
+      { id: 105, topic: "Pessoa Jurídica e Domicílio", q: "A desconsideração inversa da personalidade jurídica (Artigo 50, § 3º, do Código Civil) visa:", opts: { A: "Atingir o patrimônio da pessoa jurídica para responder por dívidas pessoais do sócio fraudador.", B: "Dissolver compulsoriamente a sociedade empresária.", C: "Transformar a pessoa jurídica em autarquia pública.", D: "Atingir os bens da mãe do sócio minoritário." }, ans: "A", exp: "Art. 50, § 3º: a desconsideração também é aplicável para atingir bens da empresa por fraude do sócio." },
+      { id: 106, topic: "Pessoa Jurídica e Domicílio", q: "No viés tributário, a Súmula 430 do Superior Tribunal de Justiça preceitua que:", opts: { A: "As pessoas jurídicas não recolhem tributos.", B: "O sócio responde automaticamente por qualquer imposto atrasado da empresa.", C: "O mero inadimplemento da obrigação tributária pela sociedade não gera, por si só, a responsabilidade solidária do sócio-gerente.", D: "A Fazenda Pública não precisa provar infração à lei para redirecionar execuções fiscais." }, ans: "C", exp: "Súmula 430 do STJ: o inadimplemento da obrigação tributária não gera de per si responsabilidade solidária do sócio." },
+      { id: 107, topic: "Pessoa Jurídica e Domicílio", q: "A Súmula 435 do STJ autoriza o redirecionamento da execução fiscal para o sócio-gerente quando:", opts: { A: "A sociedade entrar em liquidação judicial regular.", B: "Houver contestação do valor do tributo.", C: "Presumir-se dissolvida irregularmente a empresa que deixar de funcionar no seu domicílio fiscal sem comunicação aos órgãos competentes.", D: "O sócio se aposentar." }, ans: "C", exp: "Súmula 435 do STJ: presunção de dissolução irregular por encerramento de fato sem baixa legal." },
+      { id: 108, topic: "Pessoa Jurídica e Domicílio", q: "O domicílio da pessoa natural é definido no Artigo 70 do Código Civil pela conjunção de dois elementos:", opts: { A: "Residência habitual (elemento objetivo) e ânimo definitivo de permanecer (elemento subjetivo).", B: "Trabalho fixo e nacionalidade brasileira.", C: "Posse de imóvel registrado e casamento civil.", D: "Inscrição eleitoral e pagamento de IPTU." }, ans: "A", exp: "Art. 70 do CC: 'O domicílio da pessoa natural é o lugar onde ela estabelece a sua residência com ânimo definitivo'." },
+      { id: 109, topic: "Pessoa Jurídica e Domicílio", q: "A respeito da pluralidade de domicílios da pessoa natural (Artigo 71 do Código Civil):", opts: { A: "O ordenamento brasileiro veda terminantemente a pluralidade domiciliar.", B: "O juiz sorteará qual das residências será o domicílio oficial.", C: "Apenas a residência mais antiga será considerada.", D: "Se a pessoa tiver diversas residências onde alternadamente viva, considerar-se-á domicílio seu qualquer delas." }, ans: "D", exp: "Art. 71 do CC: consagra a pluralidade domiciliar para quem vive alternadamente em várias residências." },
+      { id: 110, topic: "Pessoa Jurídica e Domicílio", q: "Quanto ao domicílio profissional da pessoa natural (Artigo 72 do Código Civil):", opts: { A: "O domicílio profissional só é admitido para médicos.", B: "A sede da atividade profissional constitui domicílio para as relações que lhe corresponderem.", C: "A pessoa jurídica em que o profissional trabalha assume suas dívidas civis.", D: "O local de trabalho nunca pode ser considerado domicílio." }, ans: "B", exp: "Art. 72 do CC: o lugar onde a profissão é exercida é domicílio quanto às relações a ela correspondentes." },
+      { id: 111, topic: "Pessoa Jurídica e Domicílio", q: "A pessoa natural que não tenha residência habitual, como o nômade ou o circense (Artigo 73 do Código Civil), terá por domicílio:", opts: { A: "O município onde nasceu registrada.", B: "Nenhum lugar, sendo considerada ausente.", C: "O lugar onde for encontrada.", D: "A capital federal (Brasília/DF)." }, ans: "C", exp: "Art. 73 do CC: 'Ter-se-á por domicílio da pessoa natural, que não tenha residência habitual, o lugar onde for encontrada'." },
+      { id: 112, topic: "Pessoa Jurídica e Domicílio", q: "Muda-se o domicílio, transferindo a residência (Artigo 74 do Código Civil):", opts: { A: "Mediante sentença judicial transitada em julgado.", B: "Com a inequívoca intenção de a mudar (prova fática aliada à intenção).", C: "Apenas se houver autorização prévia do delegado de polícia.", D: "Automaticamente decorridos 30 dias de viagem." }, ans: "B", exp: "Art. 74 do CC: a mudança exige a transferência da residência e o ânimo manifesto de alterar a sede." },
+      { id: 113, topic: "Pessoa Jurídica e Domicílio", q: "O Artigo 76 do Código Civil disciplina as hipóteses de domicílio legal ou necessário, que independem da vontade do sujeito. Têm domicílio necessário:", opts: { A: "O incapaz, o servidor público, o militar, o marítimo e o preso.", B: "Os estudantes universitários e estagiários.", C: "Apenas os membros das Forças Armadas.", D: "O empresário, o advogado, o médico e o tabelião." }, ans: "A", exp: "Rol taxativo do Art. 76, caput, do Código Civil." },
+      { id: 114, topic: "Pessoa Jurídica e Domicílio", q: "O domicílio legal do servidor público (Artigo 76, parágrafo único, do Código Civil) é:", opts: { A: "A sede do Ministério da Fazenda.", B: "A capital do Estado onde nasceu.", C: "Onde residir seu cônjuge.", D: "O lugar em que exercer permanentemente suas funções." }, ans: "D", exp: "Art. 76, p.ú.: o domicílio do servidor público é o lugar onde exercer permanentemente suas funções." },
+      { id: 115, topic: "Pessoa Jurídica e Domicílio", q: "O domicílio legal do militar da Marinha e da Aeronáutica (Artigo 76, parágrafo único, do CC) é:", opts: { A: "O Palácio do Planalto.", B: "A sede do comando a que se encontrar imediatamente subordinado.", C: "A comarca de alistamento original.", D: "Onde ele estiver dormindo no momento." }, ans: "B", exp: "Art. 76, p.ú.: militar do Exército onde servir; da Marinha ou Aeronáutica, a sede do comando subordinado." },
+      { id: 116, topic: "Pessoa Jurídica e Domicílio", q: "O domicílio do preso (Artigo 76, parágrafo único, do Código Civil) é:", opts: { A: "O lugar do cumprimento da sentença penal condenatória.", B: "O domicílio da vítima.", C: "A residência que ele mantinha antes do crime.", D: "O tribunal que o julgou." }, ans: "A", exp: "Art. 76, p.ú.: o domicílio do preso é o lugar do cumprimento da sentença." },
+      { id: 117, topic: "Pessoa Jurídica e Domicílio", q: "O domicílio contratual ou foro de eleição (Artigo 78 do Código Civil c/c Art. 63 do CPC):", opts: { A: "É vedado pelo direito brasileiro.", B: "Só pode ser eleito se coincidir com Brasília.", C: "Pode ser estipulado pelas partes em contrato escrito para os atos e cumprimentos dele resultantes.", D: "Aplica-se compulsoriamente a todos os crimes penais." }, ans: "C", exp: "Art. 78 do CC: nos contratos escritos, as partes podem especificar domicílio de eleição." },
+      { id: 118, topic: "Pessoa Jurídica e Domicílio", q: "Quanto ao domicílio da pessoa jurídica de direito privado, nos termos do Artigo 75, inciso IV, do Código Civil:", opts: { A: "É fixado exclusivamente no Distrito Federal.", B: "É compulsoriamente o domicílio do sócio que detém mais cotas.", C: "Muda mensalmente conforme o faturamento.", D: "É onde funcionarem as respectivas diretorias e administrações, ou onde elegerem domicílio especial no estatuto." }, ans: "D", exp: "Art. 75, IV, do CC: onde funcionar a diretoria/administração ou foro estatutário." },
+      { id: 119, topic: "Pessoa Jurídica e Domicílio", q: "Se a pessoa jurídica tiver múltiplos estabelecimentos ou filiais em lugares diferentes (Artigo 75, § 1º, do CC e Súmula 363 do STF):", opts: { A: "A pessoa jurídica perde a personalidade civil.", B: "Cada estabelecimento será considerado domicílio para os atos nele praticados.", C: "Apenas a matriz pode ser citada para ações judiciais.", D: "Todas as ações devem tramitar na capital do país." }, ans: "B", exp: "Art. 75, § 1º, do CC e Súmula 363 do STF: cada filial constitui domicílio para os negócios que celebrar." },
+      { id: 120, topic: "Pessoa Jurídica e Domicílio", q: "O domicílio das pessoas jurídicas de direito público interno (Artigo 75 do CC) é:", opts: { A: "União no DF; Estados e Territórios nas respectivas capitais; e Municípios onde funcionar a administração municipal.", B: "Livremente escolhido pelo governador em decreto.", C: "Sempre em Brasília para todos os entes federativos.", D: "No tribunal de justiça de cada região." }, ans: "A", exp: "Regras expressas dos incisos I, II e III do Art. 75 do Código Civil." },
+      { id: 121, topic: "Classificação dos Bens", q: "Na distinção clássica entre bens e coisas, é correto assinalar que:", opts: { A: "Coisas são bens imateriais exclusivamente; bens são coisas corpóreas.", B: "Bens são coisas públicas e coisas são bens particulares.", C: "Bens são coisas que possuem valor econômico e podem ser objeto de tutela e apropriação jurídica.", D: "Não há qualquer distinção jurídica entre bens e coisas." }, ans: "C", exp: "Bens são coisas suscetíveis de apropriação econômica e disciplinadas pelo direito." },
+      { id: 122, topic: "Classificação dos Bens", q: "São considerados 'bens imóveis por sua natureza' (Artigo 79 do Código Civil):", opts: { A: "As energias de valor econômico.", B: "O solo e a sua superfície, com os seus acessórios e adjacências naturais.", C: "Os direitos autorais de escritores.", D: "Os navios e as aeronaves mercantes." }, ans: "B", exp: "Art. 79 do CC: 'São bens imóveis o solo e tudo quanto se lhe incorporar natural ou artificialmente'." },
+      { id: 123, topic: "Classificação dos Bens", q: "Consideram-se 'bens imóveis por determinação legal', nos termos do Artigo 80 do Código Civil:", opts: { A: "Os direitos reais sobre imóveis e as ações que os asseguram, e o direito à sucessão aberta.", B: "Os direitos pessoais a uma indenização trabalhista.", C: "Os automóveis e motocicletas emplacados.", D: "Os títulos da dívida pública federal." }, ans: "A", exp: "Art. 80 do CC: direitos reais sobre imóveis e ações que os asseguram; e o direito à sucessão aberta." },
+      { id: 124, topic: "Classificação dos Bens", q: "Consoante o Artigo 81 do Código Civil, NÃO perdem o caráter de imóveis:", opts: { A: "As edificações que, separadas do solo, mas conservando a sua unidade, forem removidas para outro local, e os materiais separados provisoriamente para nele se reempregarem.", B: "As colheitas de café ensacadas.", C: "Os computadores da prefeitura.", D: "Os materiais de construção guardados no almoxarifado antes de serem usados." }, ans: "A", exp: "Art. 81, I e II, do CC: edificações deslocadas mantendo a unidade e materiais destacados provisoriamente para reemprego." },
+      { id: 125, topic: "Classificação dos Bens", q: "São considerados 'bens móveis por sua natureza' (Artigo 82 do Código Civil):", opts: { A: "As casas alvenaria e os prédios comerciais.", B: "O direito de herança aberta.", C: "Os bens suscetíveis de movimento próprio (semoventes), ou de remoção por força alheia, sem alteração da substância ou da destinação econômico-social.", D: "O espaço aéreo subjacente." }, ans: "C", exp: "Art. 82 do CC: bens suscetíveis de movimento próprio ou por força alheia sem alteração substancial." },
+      { id: 126, topic: "Classificação dos Bens", q: "Consideram-se 'bens móveis para os efeitos legais' (Artigo 83 do Código Civil):", opts: { A: "A herança ainda não partilhada.", B: "As energias que tenham valor econômico; os direitos reais sobre objetos móveis e as ações correspondentes; e os direitos pessoais de caráter patrimonial e respectivas ações.", C: "Os direitos reais sobre imóveis.", D: "As pontes e viadutos públicos." }, ans: "B", exp: "Rol do Art. 83 do Código Civil sobre bens móveis por determinação legal." },
+      { id: 127, topic: "Classificação dos Bens", q: "Os materiais destinados a alguma construção, enquanto não forem empregados (Artigo 84 do Código Civil):", opts: { A: "Consideram-se imóveis por antecipação.", B: "Tornam-se coisas fora do comércio.", C: "Devem ser tombados pelo patrimônio histórico.", D: "Conservam sua qualidade de móveis; readquirem essa qualidade os provenientes da demolição de algum prédio." }, ans: "D", exp: "Art. 84 do CC: materiais de construção não empregados conservam a qualidade de móveis." },
+      { id: 128, topic: "Classificação dos Bens", q: "Bens fungíveis, nos termos do Artigo 85 do Código Civil, são:", opts: { A: "Os bens que se destroem no primeiro uso.", B: "Os imóveis que podem ser desapropriados pelo Estado.", C: "Os bens móveis que podem substituir-se por outros da mesma espécie, qualidade e quantidade.", D: "As obras de arte assinadas por pintores célebres." }, ans: "C", exp: "Art. 85 do CC: 'São fungíveis os móveis que podem substituir-se por outros da mesma espécie, qualidade e quantidade'." },
+      { id: 129, topic: "Classificação dos Bens", q: "Consideram-se 'bens consumíveis' (Artigo 86 do Código Civil):", opts: { A: "Apenas os alimentos perecíveis de consumo humano.", B: "Os bens que nunca se deterioram.", C: "Os tratores e caminhões pesados.", D: "Os bens móveis cujo uso importa destruição imediata da própria substância, sendo também considerados tais os destinados à alienação." }, ans: "D", exp: "Art. 86 do CC: bens cujo uso importa destruição imediata da substância e os destinados à alienação." },
+      { id: 130, topic: "Classificação dos Bens", q: "Bens divisíveis são aqueles que (Artigo 87 do Código Civil):", opts: { A: "Pertencem a dois ou mais condôminos.", B: "Podem ser alienados separadamente por testamento.", C: "Se podem partir em duas partes exatamente iguais mediante autorização judicial.", D: "Se podem fracionar sem alteração na sua substância, diminuição considerável de valor, ou prejuízo do uso a que se destinam." }, ans: "D", exp: "Art. 87 do CC: fracionamento sem alteração substancial, desvalorização considerável ou prejuízo do uso." },
+      { id: 131, topic: "Classificação dos Bens", q: "Os bens naturalmente divisíveis podem tornar-se indivisíveis (Artigo 88 do Código Civil):", opts: { A: "Exclusivamente por usucapião.", B: "Por determinação da lei ou por vontade das partes.", C: "Se forem objetos de furto.", D: "Apenas mediante decisão judicial irrecorrível." }, ans: "B", exp: "Art. 88 do CC: 'Os bens naturalmente divisíveis podem tornar-se indivisíveis por determinação da lei ou por vontade das partes'." },
+      { id: 132, topic: "Classificação dos Bens", q: "Constitui 'universalidade de fato' (Artigo 90 do Código Civil):", opts: { A: "O patrimônio geral da pessoa natural.", B: "O conjunto de credores na falência.", C: "A herança indivisa.", D: "A pluralidade de bens singulares que, pertinentes à mesma pessoa, tenham destinação unitária (ex: rebanho, biblioteca)." }, ans: "D", exp: "Art. 90 do CC: universalidade de fato é a pluralidade de bens singulares com destinação unitária." },
+      { id: 133, topic: "Classificação dos Bens", q: "Constitui 'universalidade de direito' (Artigo 91 do Código Civil):", opts: { A: "Uma coleção de selos filatélicos.", B: "O estoque de camisas de uma loja.", C: "O complexo de relações jurídicas, de uma pessoa, dotadas de valor econômico, a que a lei confere unidade (ex: herança, massa falida, patrimônio).", D: "Um rebanho de gado nelore." }, ans: "C", exp: "Art. 91 do CC: universalidade de direito é o complexo de relações jurídicas a que a lei confere unidade." },
+      { id: 134, topic: "Classificação dos Bens", q: "O princípio da gravitação jurídica (Artigo 92 do Código Civil) estabelece que:", opts: { A: "O bem principal sempre deve ser alienado junto com o solo.", B: "O bem acessório segue a sorte jurídica do bem principal (accessorium sequitur principale), salvo disposição em contrário.", C: "As pertenças são compulsoriamente integradas ao solo.", D: "Os frutos nunca podem ser destacados da árvore." }, ans: "B", exp: "Art. 92 do CC: 'Principal é o bem que existe sobre si, abstrata ou concretamente; acessório, aquele cuja existência supõe a do principal'." },
+      { id: 135, topic: "Classificação dos Bens", q: "Quanto aos frutos decorrentes do bem principal, são considerados 'frutos civis':", opts: { A: "Os tijolos fabricados em olaria.", B: "As frutas colhidas no pomar da fazenda.", C: "As crias dos animais do pasto.", D: "Os juros, os rendimentos e os alugueres produzidos pela coisa." }, ans: "D", exp: "Frutos civis são as rendas periódicas que a coisa produz em razão do uso por terceiros (aluguéis, juros)." },
+      { id: 136, topic: "Classificação dos Bens", q: "A respeito da distinção entre frutos e produtos:", opts: { A: "Produtos são bens incorpóreos e frutos são corpóreos.", B: "A extração dos produtos diminui e esgota a substância da coisa principal (ex: minérios de uma jazida); os frutos renovam-se periodicamente sem destruição da fonte.", C: "Não há distinção econômica entre ambos.", D: "Os frutos diminuem a substância da coisa; os produtos não." }, ans: "B", exp: "Frutos têm periodicidade e preservam a matriz; Produtos não se renovam e exaurem a substância." },
+      { id: 137, topic: "Classificação dos Bens", q: "Consideram-se 'pertenças', nos termos do Artigo 93 do Código Civil:", opts: { A: "Os bens que, não constituindo partes integrantes, se destinam, de modo duradouro, ao uso, ao serviço, ou ao aformoseamento de outro.", B: "As partes integrantes essenciais da coisa principal sem as quais ela perde a utilidade.", C: "Os frutos que caíram no chão naturalmente.", D: "Os bens indivisíveis por determinação legal." }, ans: "A", exp: "Art. 93 do CC: bens não integrantes destinados de modo duradouro ao uso, serviço ou aformoseamento de outro." },
+      { id: 138, topic: "Classificação dos Bens", q: "O Artigo 94 do Código Civil estabelece importante exceção ao princípio da gravitação jurídica no que concerne às pertenças, preceituando que:", opts: { A: "Os negócios jurídicos que dizem respeito ao bem principal não abrangem as pertenças, salvo se o contrário resultar da lei, da manifestação de vontade, ou das circunstâncias do caso.", B: "As pertenças são sempre nulas.", C: "As pertenças não podem ser vendidas separadamente.", D: "As pertenças seguem sempre a sorte do bem principal em qualquer situação." }, ans: "A", exp: "Art. 94 do CC: os negócios sobre o bem principal NÃO abrangem as pertenças, salvo cláusula expressa ou circunstâncias." },
+      { id: 139, topic: "Classificação dos Bens", q: "Sobre a classificação das benfeitorias (Artigo 96 do Código Civil), são 'benfeitorias necessárias':", opts: { A: "As de mero deleite ou recreio que não aumentam o uso habitual (§ 1º).", B: "As que aumentam ou facilitam o uso do bem (§ 2º).", C: "As que têm por fim conservar o bem ou evitar que se deteriore (§ 3º).", D: "As plantações e construções de novos prédios." }, ans: "C", exp: "Art. 96, § 3º, do CC: necessárias são as que têm por fim conservar o bem ou evitar sua deterioração." },
+      { id: 140, topic: "Classificação dos Bens", q: "A instalação de um sistema de aquecimento solar que melhora a eficiência energética de uma residência ou a construção de uma garagem adicional classifica-se tipicamente como:", opts: { A: "Benfeitoria útil (Artigo 96, § 2º, do CC).", B: "Acessão natural por aluvião.", C: "Pertença compulsória.", D: "Benfeitoria voluptuária." }, ans: "A", exp: "Art. 96, § 2º, do CC: úteis são as benfeitorias que aumentam ou facilitam o uso da coisa." },
+      { id: 141, topic: "Classificação dos Bens", q: "A construção de uma piscina térmica decorativa de luxo em uma casa de campo que já contava com área de lazer é exemplo clássico de:", opts: { A: "Benfeitoria necessária.", B: "Benfeitoria voluptuária (Artigo 96, § 1º, do CC).", C: "Fruto civil pendente.", D: "Universalidade de fato." }, ans: "B", exp: "Art. 96, § 1º, do CC: voluptuárias são as de mero deleite ou recreio que não aumentam o uso habitual." },
+      { id: 142, topic: "Classificação dos Bens", q: "Não se consideram benfeitorias os acréscimos formados por acessão industrial (Artigo 97 do Código Civil), como a:", opts: { A: "Construção de uma casa em terreno nu ou a plantação de um laranjal onde nada havia edificado.", B: "Troca de telhas quebradas.", C: "Revisão elétrica das tomadas.", D: "Pintura protetiva das paredes da casa." }, ans: "A", exp: "Acessões (construções e plantações novas) criam coisa nova, disciplinadas nas regras de aquisição da propriedade." },
+      { id: 143, topic: "Classificação dos Bens", q: "São bens públicos, nos termos do Artigo 98 do Código Civil:", opts: { A: "Apenas os bens que pertencem diretamente à União Federal.", B: "Os bens do domínio nacional pertencentes às pessoas jurídicas de direito público interno; todos os outros são particulares.", C: "Os bens das empresas privadas concessionárias de rodovias.", D: "Todos os bens situados em território brasileiro." }, ans: "B", exp: "Art. 98 do CC: são públicos os bens pertencentes às pessoas jurídicas de direito público interno." },
+      { id: 144, topic: "Classificação dos Bens", q: "São 'bens de uso comum do povo', nos termos do Artigo 99, inciso I, do Código Civil:", opts: { A: "As viaturas policiais operacionais.", B: "Os terrenos baldios da prefeitura.", C: "Os edifícios de tribunais e hospitais públicos.", D: "Os rios, mares, estradas, ruas e praças." }, ans: "D", exp: "Art. 99, I, do CC: são de uso comum do povo os rios, mares, estradas, ruas e praças." },
+      { id: 145, topic: "Classificação dos Bens", q: "Classificam-se como 'bens de uso especial' (Artigo 99, inciso II, do Código Civil):", opts: { A: "As terras devolutas sem destinação.", B: "As praias marítimas e rios navegáveis.", C: "Os títulos da dívida ativa tributária.", D: "Os edifícios ou terrenos destinados a serviço ou estabelecimento da administração federal, estadual, distrital ou municipal, inclusive os de suas autarquias." }, ans: "D", exp: "Art. 99, II, do CC: destinados a serviço ou estabelecimento da administração pública." },
+      { id: 146, topic: "Classificação dos Bens", q: "Consideram-se 'bens dominicais' (Artigo 99, inciso III, do Código Civil):", opts: { A: "Os bens que constituem o patrimônio das pessoas jurídicas de direito público, como objeto de direito pessoal, ou real, de cada uma dessas entidades (sem destinação pública específica).", B: "Os veículos oficiais de ambulância do SAMU.", C: "Os palácios sede dos governos estaduais.", D: "As praças esportivas públicas de livre acesso." }, ans: "A", exp: "Art. 99, III, do CC: bens dominicais são os que não possuem afetação direta a serviço público." },
+      { id: 147, topic: "Classificação dos Bens", q: "A respeito da alienabilidade dos bens públicos (Artigos 100 e 101 do Código Civil), é correto afirmar que:", opts: { A: "Qualquer bem público pode ser vendido livremente pelo prefeito sem autorização legal.", B: "Os bens públicos não podem ser desapropriados.", C: "Os bens de uso comum e os de uso especial são inalienáveis enquanto conservarem a sua qualificação (afetação).", D: "Os bens dominicais são absolutamente inalienáveis em qualquer circunstância." }, ans: "C", exp: "Arts. 100 e 101 do CC: bens afetados são inalienáveis; os dominicais desafetados podem ser alienados conforme a lei." },
+      { id: 148, topic: "Classificação dos Bens", q: "Quanto à usucapião de bens públicos, o Artigo 102 do Código Civil, a Súmula 340 do STF e os Artigos 183, § 3º, e 191, parágrafo único, da CF/88 estabelecem que:", opts: { A: "A usucapião é admitida contra bens de autarquias estaduais.", B: "Permite-se usucapião especial de ruas e calçadas por moradores de baixa renda.", C: "Os bens públicos dominicais podem ser usucapidos após vinte anos de posse mansa.", D: "Os bens públicos não estão sujeitos a usucapião (princípio da imprescritibilidade dos bens públicos)." }, ans: "D", exp: "Bens públicos são absolutamente imunes à usucapião (Art. 102 CC, Súmula 340 STF e CF/88)." },
+      { id: 149, topic: "Classificação dos Bens", q: "O uso comum dos bens públicos, conforme preceitua expressamente o Artigo 103 do Código Civil:", opts: { A: "Depende de autorização expressa do Congresso Nacional.", B: "Só é permitido aos cidadãos votantes.", C: "Pode ser gratuito ou retribuído, conforme for estabelecido legalmente pela entidade a cuja administração pertencerem.", D: "Deve ser sempre e compulsoriamente gratuito, sendo nulo qualquer tipo de pedágio." }, ans: "C", exp: "Art. 103 do CC: 'O uso comum dos bens públicos pode ser gratuito ou retribuído, conforme for estabelecido legalmente...'." },
+      { id: 150, topic: "Classificação dos Bens", q: "A desafetação de um bem público (ato pelo qual um bem de uso comum ou especial deixa de ter destinação pública e converte-se em bem dominical):", opts: { A: "Gera a extinção imediata do patrimônio público.", B: "Submete o bem automaticamente à penhora por dívidas tributárias.", C: "Permite que o bem passe a ser alienado, desde que observadas as exigências e autorizações legais específicas (Art. 101 do CC).", D: "Faz com que o bem se torne usucapível no dia seguinte." }, ans: "C", exp: "A desafetação converte o bem em dominical, tornando-o potencialmente alienável conforme as regras da lei de licitações." }
+    ];
+
+    // =========================================================
+    // ESTADO DA APLICAÇÃO
+    // =========================================================
+    let state = {
+      mode: '100',           // '100', '150', 'topic' ou 'wrong'
+      selectedTopic: null,
+      sessionQuestions: [],  // Array de questões preparadas e embaralhadas para a sessão
+      currentIndex: 0,
+      wrongQuestionIds: new Set(), // Guarda IDs originais das questões erradas na sessão
+      isReviewMode: false
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // =========================================================
+    // ALGORITMO DE EMBARALHAMENTO FISHER-YATES (IMPARCIAL)
+    // =========================================================
+    function fisherYatesShuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * Prepara uma questão com suas 4 alternativas embaralhadas aleatoriamente,
+     * recalculando qual letra (A, B, C ou D) passa a ser a correta.
+     */
+    function prepareShuffledQuestion(rawQuestion) {
+      const entries = Object.entries(rawQuestion.opts).map(([origLetter, text]) => ({
+        text,
+        isCorrect: origLetter === rawQuestion.ans
+      }));
+
+      const shuffledEntries = fisherYatesShuffle(entries);
+      const mappedOptions = {};
+      let newCorrectLetter = 'A';
+
+      shuffledEntries.forEach((item, idx) => {
+        const letter = LETTERS[idx];
+        mappedOptions[letter] = item.text;
+        if (item.isCorrect) {
+          newCorrectLetter = letter;
+        }
+      });
+
+      return {
+        id: rawQuestion.id,
+        topic: rawQuestion.topic,
+        q: rawQuestion.q,
+        opts: mappedOptions,
+        ans: newCorrectLetter,
+        exp: rawQuestion.exp,
+        userChoice: null // null = não respondida; 'A'|'B'|'C'|'D' = respondida
+      };
+    }
+
+    // =========================================================
+    // CONTROLE DE TELAS E INÍCIO DE SIMULADO
+    // =========================================================
+    function showScreen(screenId) {
+      ['homeScreen', 'quizScreen', 'resultScreen'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+
+      const topRestart = document.getElementById('btnTopRestart');
+      const topFinish = document.getElementById('btnTopFinish');
+
+      if (screenId === 'quizScreen') {
+        topRestart.classList.remove('hidden');
+        topRestart.classList.add('inline-flex');
+        topFinish.classList.remove('hidden');
+        topFinish.classList.add('inline-flex');
+      } else {
+        topRestart.classList.add('hidden');
+        topRestart.classList.remove('inline-flex');
+        topFinish.classList.add('hidden');
+        topFinish.classList.remove('inline-flex');
+      }
+    }
+
+    function goHome() {
+      updateHomeWrongButton();
+      showScreen('homeScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz(mode) {
+      state.mode = mode;
+      state.selectedTopic = null;
+      state.isReviewMode = false;
+      state.currentIndex = 0;
+
+      // 1. Embaralha todo o banco de 150 questões
+      const shuffledBank = fisherYatesShuffle(QUESTION_BANK);
+
+      // 2. Seleciona 100 ou 150 conforme o modo
+      const selectedRaw = mode === '100' ? shuffledBank.slice(0, 100) : shuffledBank;
+
+      // 3. Embaralha também as alternativas de cada questão
+      state.sessionQuestions = selectedRaw.map(prepareShuffledQuestion);
+
+      const badgeText = mode === '100'
+        ? 'Simulado Oficial • 100 Questões Aleatórias'
+        : 'Banco Completo • Todas as 150 Questões';
+      document.getElementById('quizModeBadge').textContent = badgeText;
+
+      buildQuestionGrid();
+      renderCurrentQuestion();
+      updateScoreboard();
+      showScreen('quizScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTopicQuiz(topicName) {
+      state.mode = 'topic';
+      state.selectedTopic = topicName;
+      state.isReviewMode = false;
+      state.currentIndex = 0;
+
+      const filtered = QUESTION_BANK.filter(q => q.topic === topicName);
+      const shuffled = fisherYatesShuffle(filtered);
+      state.sessionQuestions = shuffled.map(prepareShuffledQuestion);
+
+      document.getElementById('quizModeBadge').textContent = `Tema • ${topicName} (${state.sessionQuestions.length} Questões)`;
+
+      buildQuestionGrid();
+      renderCurrentQuestion();
+      updateScoreboard();
+      showScreen('quizScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startWrongQuiz() {
+      if (state.wrongQuestionIds.size === 0) return;
+
+      state.mode = 'wrong';
+      state.isReviewMode = false;
+      state.currentIndex = 0;
+
+      const wrongRawList = QUESTION_BANK.filter(item => state.wrongQuestionIds.has(item.id));
+      const shuffledWrong = fisherYatesShuffle(wrongRawList);
+      state.sessionQuestions = shuffledWrong.map(prepareShuffledQuestion);
+
+      document.getElementById('quizModeBadge').textContent = `Treino de Erros • ${state.sessionQuestions.length} Questões`;
+
+      buildQuestionGrid();
+      renderCurrentQuestion();
+      updateScoreboard();
+      showScreen('quizScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartCurrentMode() {
+      if (state.mode === 'wrong' && state.wrongQuestionIds.size > 0) {
+        startWrongQuiz();
+      } else if (state.mode === 'topic' && state.selectedTopic) {
+        startTopicQuiz(state.selectedTopic);
+      } else {
+        startQuiz(state.mode === '150' ? '150' : '100');
+      }
+    }
+
+    // =========================================================
+    // RENDERIZAÇÃO DA QUESTÃO ATUAL E INTERAÇÃO
+    // =========================================================
+    function renderCurrentQuestion() {
+      const total = state.sessionQuestions.length;
+      const item = state.sessionQuestions[state.currentIndex];
+
+      // Atualiza cabeçalhos e progresso
+      document.getElementById('currentIndexLabel').textContent = state.currentIndex + 1;
+      document.getElementById('totalCountLabel').textContent = total;
+      document.getElementById('originalCodeLabel').textContent = `(Questão ${String(item.id).padStart(3, '0')} do Banco)`;
+      document.getElementById('questionTopicTag').textContent = item.topic;
+      document.getElementById('questionText').textContent = item.q;
+
+      const progressPct = Math.round(((state.currentIndex + 1) / total) * 100);
+      document.getElementById('progressBar').style.width = `${progressPct}%`;
+
+      // Reinicia animação suave do card
+      const card = document.getElementById('questionCard');
+      card.classList.remove('animate-question');
+      void card.offsetWidth;
+      card.classList.add('animate-question');
+
+      // Renderiza alternativas A, B, C, D
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      const isAnswered = item.userChoice !== null;
+
+      LETTERS.forEach(letter => {
+        const optionText = item.opts[letter];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let containerClasses =
+          'w-full text-left p-4 rounded-2xl border transition-all duration-150 flex items-start gap-3.5 ';
+        let badgeClasses =
+          'w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition-colors ';
+
+        if (!isAnswered) {
+          containerClasses +=
+            'bg-card hover:bg-cardHover border-white/10 hover:border-gold-500/60 text-gray-100 cursor-pointer';
+          badgeClasses += 'bg-obsidian text-gold-400 border border-gold-500/30';
+          btn.onclick = () => selectOption(letter);
+        } else {
+          btn.disabled = true;
+          const isThisCorrect = letter === item.ans;
+          const isThisUserChoice = letter === item.userChoice;
+
+          if (isThisCorrect) {
+            containerClasses +=
+              'bg-emerald-950/60 border-emerald-500 text-emerald-100 shadow-md';
+            badgeClasses += 'bg-emerald-500 text-obsidian';
+          } else if (isThisUserChoice && !isThisCorrect) {
+            containerClasses +=
+              'bg-rose-950/60 border-rose-500 text-rose-100';
+            badgeClasses += 'bg-rose-500 text-white';
+          } else {
+            containerClasses +=
+              'bg-card/40 border-white/5 text-gray-500 opacity-70';
+            badgeClasses += 'bg-obsidian/60 text-gray-500 border border-white/5';
+          }
+        }
+
+        btn.className = containerClasses;
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${letter}</span>
+          <span class="text-sm sm:text-base leading-relaxed pt-0.5">${optionText}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Exibição da Fundamentação Jurídica / Comentário
+      const expBox = document.getElementById('explanationBox');
+      const expIcon = document.getElementById('explanationIcon');
+      const expTitle = document.getElementById('explanationTitle');
+      const expText = document.getElementById('explanationText');
+
+      if (isAnswered) {
+        const acertou = item.userChoice === item.ans;
+        expBox.classList.remove('hidden', 'bg-emerald-950/40', 'border-emerald-500/40', 'bg-rose-950/40', 'border-rose-500/40');
+
+        if (acertou) {
+          expBox.classList.add('bg-emerald-950/40', 'border-emerald-500/40');
+          expIcon.className = 'w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 font-bold';
+          expIcon.textContent = '✓';
+          expTitle.className = 'font-bold text-sm sm:text-base text-emerald-300';
+          expTitle.textContent = `Resposta Correta! (Gabarito: ${item.ans})`;
+        } else {
+          expBox.classList.add('bg-rose-950/40', 'border-rose-500/40');
+          expIcon.className = 'w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 mt-0.5 font-bold';
+          expIcon.textContent = '✕';
+          expTitle.className = 'font-bold text-sm sm:text-base text-rose-300';
+          expTitle.textContent = `Resposta Incorreta — Gabarito Oficial: ${item.ans}`;
+        }
+        expText.textContent = item.exp;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Botões Anterior / Próxima
+      document.getElementById('btnPrev').disabled = state.currentIndex === 0;
+      const btnNextLabel = document.getElementById('btnNextLabel');
+      if (state.currentIndex === total - 1) {
+        btnNextLabel.textContent = 'Ver Resultado Final';
+      } else {
+        btnNextLabel.textContent = 'Próxima Questão';
+      }
+
+      highlightCurrentGridButton();
+    }
+
+    function selectOption(chosenLetter) {
+      const item = state.sessionQuestions[state.currentIndex];
+      if (item.userChoice !== null) return; // Bloqueia alteração após responder
+
+      item.userChoice = chosenLetter;
+
+      if (chosenLetter === item.ans) {
+        // Se acertou no treino de erros, remove da lista de erros
+        state.wrongQuestionIds.delete(item.id);
+      } else {
+        state.wrongQuestionIds.add(item.id);
+      }
+
+      updateScoreboard();
+      updateSingleGridButton(state.currentIndex);
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.sessionQuestions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      state.currentIndex = index;
+      renderCurrentQuestion();
+    }
+
+    // =========================================================
+    // PLACAR E MAPA DE NAVEGAÇÃO RÁPIDA
+    // =========================================================
+    function updateScoreboard() {
+      let correct = 0;
+      let wrong = 0;
+
+      state.sessionQuestions.forEach(q => {
+        if (q.userChoice !== null) {
+          if (q.userChoice === q.ans) correct++;
+          else wrong++;
+        }
+      });
+
+      const answered = correct + wrong;
+      const total = state.sessionQuestions.length;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById('scoreCorrect').textContent = correct;
+      document.getElementById('scoreWrong').textContent = wrong;
+      document.getElementById('scoreAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('answeredCounterText').textContent = `${answered} / ${total} respondidas`;
+    }
+
+    function buildQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+
+      state.sessionQuestions.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `grid-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+        updateSingleGridButton(idx);
+      });
+    }
+
+    function updateSingleGridButton(idx) {
+      const btn = document.getElementById(`grid-btn-${idx}`);
+      if (!btn) return;
+      const item = state.sessionQuestions[idx];
+
+      let base =
+        'h-9 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer border ';
+
+      if (item.userChoice === null) {
+        base += 'bg-card hover:bg-cardHover text-gray-300 border-white/10';
+      } else if (item.userChoice === item.ans) {
+        base += 'bg-emerald-600/30 text-emerald-300 border-emerald-500/50';
+      } else {
+        base += 'bg-rose-600/30 text-rose-300 border-rose-500/50';
+      }
+
+      if (idx === state.currentIndex) {
+        base += ' ring-2 ring-gold-400 ring-offset-1 ring-offset-graphite';
+      }
+
+      btn.className = base;
+    }
+
+    function highlightCurrentGridButton() {
+      state.sessionQuestions.forEach((_, idx) => updateSingleGridButton(idx));
+      const activeBtn = document.getElementById(`grid-btn-${state.currentIndex}`);
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================
+    // RESULTADO FINAL E ESTATÍSTICAS POR TEMA
+    // =========================================================
+    function finishQuiz() {
+      const total = state.sessionQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      const topicStats = {};
+
+      state.sessionQuestions.forEach(item => {
+        if (!topicStats[item.topic]) {
+          topicStats[item.topic] = { total: 0, correct: 0 };
+        }
+        topicStats[item.topic].total++;
+
+        if (item.userChoice === null) {
+          unanswered++;
+        } else if (item.userChoice === item.ans) {
+          correct++;
+          topicStats[item.topic].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('resPercent').textContent = `${pct}%`;
+      document.getElementById('resCorrect').textContent = correct;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resUnanswered').textContent = unanswered;
+
+      const headline = document.getElementById('resultHeadline');
+      if (pct >= 80) {
+        headline.textContent = 'Excelente Desempenho, Doutor(a)!';
+      } else if (pct >= 60) {
+        headline.textContent = 'Bom Aproveitamento! Continue Revisando.';
+      } else {
+        headline.textContent = 'Simulado Concluído — Hora de Reforçar!';
+      }
+
+      // Renderiza desempenho por eixo temático
+      const breakdownEl = document.getElementById('topicBreakdown');
+      breakdownEl.innerHTML = '';
+
+      Object.entries(topicStats).forEach(([topicName, data]) => {
+        const topicPct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+        const barColor =
+          topicPct >= 75 ? 'bg-emerald-500' : topicPct >= 50 ? 'bg-gold-400' : 'bg-rose-500';
+
+        const row = document.createElement('div');
+        row.className = 'bg-card border border-white/5 rounded-2xl p-4';
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+            <span class="font-semibold text-gray-200">${topicName}</span>
+            <span class="text-gray-400 font-medium">${data.correct}/${data.total} acertos (<strong class="text-gold-400">${topicPct}%</strong>)</span>
+          </div>
+          <div class="w-full bg-obsidian h-2 rounded-full overflow-hidden">
+            <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${topicPct}%"></div>
+          </div>
+        `;
+        breakdownEl.appendChild(row);
+      });
+
+      // Botão de refazer erros na tela final
+      const retryWrongBtn = document.getElementById('btnResultRetryWrong');
+      const wrongCountSpan = document.getElementById('resWrongBtnCount');
+      wrongCountSpan.textContent = state.wrongQuestionIds.size;
+
+      if (state.wrongQuestionIds.size > 0) {
+        retryWrongBtn.classList.remove('opacity-40', 'pointer-events-none');
+      } else {
+        retryWrongBtn.classList.add('opacity-40', 'pointer-events-none');
+      }
+
+      showScreen('resultScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function reviewQuizAnswers() {
+      state.currentIndex = 0;
+      renderCurrentQuestion();
+      showScreen('quizScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHomeWrongButton() {
+      const wrapper = document.getElementById('homeWrongWrapper');
+      const countEl = document.getElementById('homeWrongCount');
+      if (state.wrongQuestionIds.size > 0) {
+        countEl.textContent = state.wrongQuestionIds.size;
+        wrapper.classList.remove('hidden');
+      } else {
+        wrapper.classList.add('hidden');
+      }
+    }
+
+    // =========================================================
+    // MODAL DE CONFIRMAÇÃO CUSTOMIZADO
+    // =========================================================
+    function confirmRestartModal() {
+      const modal = document.getElementById('customModal');
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.onclick = () => {
+        closeModal();
+        restartCurrentMode();
+      };
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+    }
+
+    // =========================================================
+    // ATALHOS DE TECLADO (A-D / 1-4 / SETAS)
+    // =========================================================
+    document.addEventListener('keydown', (e) => {
+      const quizVisible = !document.getElementById('quizScreen').classList.contains('hidden');
+      const modalVisible = !document.getElementById('customModal').classList.contains('hidden');
+      if (!quizVisible || modalVisible) return;
+
+      const key = e.key.toUpperCase();
+      if (key === 'A' || key === '1') selectOption('A');
+      else if (key === 'B' || key === '2') selectOption('B');
+      else if (key === 'C' || key === '3') selectOption('C');
+      else if (key === 'D' || key === '4') selectOption('D');
+      else if (e.key === 'ArrowRight') nextQuestion();
+      else if (e.key === 'ArrowLeft') prevQuestion();
+    });
+  </script>
+</body>
+</html>
